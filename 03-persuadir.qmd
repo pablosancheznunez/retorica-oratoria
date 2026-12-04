@@ -151,6 +151,12 @@ digraph {
 Ejemplo: «Los portales publican miles de conjuntos de datos abiertos y se espera que se reutilicen. Pero uno de cada tres tiene errores que impiden usarlos. Por tanto, publicar no basta: hay que cuidar la calidad».
 :::
 
+**Intermedio.** Escribe una versión de una sola frase en estructura ABT sobre la reproducibilidad en tu campo.
+
+::: {.webex-solution boton="Ver solución"}
+Por ejemplo: «Las revistas piden cada vez más datos abiertos **y** los investigadores los comparten, **pero** la mitad de los conjuntos depositados no se pueden reutilizar, **por tanto** necesitamos estándares de calidad para los datos.»
+:::
+
 **Avanzado.** Escribe la presentación de tu investigación en estructura ABT para tres públicos: especialistas, financiadores y público general.
 
 ::: {.webex-solution boton="Ver solución"}

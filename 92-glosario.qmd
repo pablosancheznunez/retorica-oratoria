@@ -122,3 +122,30 @@ Cada una de las pocas ideas preparadas para una entrevista o una pieza divulgati
 
 ### Incertidumbre comunicada {#gl-incertidumbre}
 Explicación de qué se sabe, qué no y qué cambiaría la conclusión. → [Capítulo 6](06-publicos.qmd)
+
+### Pirámide invertida {#gl-piramide}
+Estructura periodística que empieza por lo más importante y continúa en orden de importancia decreciente. → [Capítulo 7](07-divulgar.qmd)
+
+### Lenguaje claro {#gl-lenguaje-claro}
+Forma de escribir que permite al lector encontrar, entender y usar la información a la primera. → [Capítulo 7](07-divulgar.qmd)
+
+### Nota de prensa {#gl-nota-prensa}
+Texto que una institución envía a los medios para informar de un resultado, con titular, entradilla, cuerpo y contacto. → [Capítulo 7](07-divulgar.qmd)
+
+### Exageración {#gl-exageracion}
+Presentar un resultado como más fuerte o más general de lo que muestra el estudio, por ejemplo una correlación como causa. → [Capítulo 7](07-divulgar.qmd)
+
+### Póster científico {#gl-poster}
+Formato visual de congreso que resume una investigación para atraer a las personas e iniciar una conversación. → [Capítulo 8](08-formatos-breves.qmd)
+
+### Mensaje principal {#gl-mensaje-principal}
+La conclusión de una investigación expresada en una frase que se entiende sin contexto. → [Capítulo 8](08-formatos-breves.qmd)
+
+### Jerarquía visual {#gl-jerarquia}
+Organización de los elementos por tamaño, posición y contraste para indicar qué se lee primero. → [Capítulo 8](08-formatos-breves.qmd)
+
+### Pitch {#gl-pitch}
+Presentación muy breve (en torno a un minuto) de una investigación o una idea, que termina con una invitación. → [Capítulo 8](08-formatos-breves.qmd)
+
+### Resumen gráfico {#gl-resumen-grafico}
+Imagen única que resume la pregunta, el método y el hallazgo de un trabajo. → [Capítulo 8](08-formatos-breves.qmd)

@@ -4,14 +4,14 @@ engine: markdown
 
 # Guía para el profesorado {#sec-guia}
 
-El libro sirve como manual de un taller de doctorado de unas 20-24 horas (seis sesiones) sobre comunicación oral y escrita de la investigación, o como lectura autónoma. Cada capítulo combina una lectura obligatoria, práctica individual y un reto que se presenta en la sesión siguiente.
+El libro sirve como manual de un taller de doctorado de unas 28-32 horas (ocho sesiones) sobre comunicación oral y escrita de la investigación, o como lectura autónoma. Cada capítulo combina una lectura obligatoria, práctica individual y un reto que se presenta en la sesión siguiente.
 
 ## Propuesta de evaluación
 
 | Actividad | Peso orientativo |
 |---|---|
 | Tesis en tres minutos (reto 5), presentada en directo | 30 % |
-| Otros retos evaluables (elegir 3 de 5) | 45 % |
+| Otros retos evaluables (elegir 4 de 7) | 45 % |
 | Retroalimentación por pares a las charlas de los compañeros | 15 % |
 | Autoevaluaciones y participación | 10 % |
 
@@ -19,7 +19,7 @@ La rúbrica común valora la estructura y el argumento (25 %), el uso de la evid
 
 ## Actividades interactivas y laboratorios
 
-Laboratorios sin programar: análisis de ethos, pathos y logos de un texto, constructor de argumentos de Toulmin, mensaje en estructura ABT, medidor de guiones (duración, frases largas y legibilidad de Fernández Huerta) y cronómetro de ensayo. Escenarios de decisión: pregunta difícil en un congreso. En el PDF y el EPUB, las actividades aparecen en papel con su solución.
+Laboratorios sin programar: análisis de ethos, pathos y logos de un texto, constructor de argumentos de Toulmin, mensaje en estructura ABT, medidor de guiones (duración, frases largas y legibilidad de Fernández Huerta), cronómetro de ensayo, medidor de legibilidad para textos de divulgación y constructor de *pitch* de un minuto. Escenarios de decisión: pregunta difícil en un congreso. En el PDF y el EPUB, las actividades aparecen en papel con su solución.
 
 ## Sesiones de práctica oral
 
@@ -43,3 +43,7 @@ python3 herramientas/pdf.py
 quarto render
 python3 herramientas/diapositivas.py
 ```
+
+## Editar y ampliar el libro
+
+Cada página tiene el enlace **Editar esta página** (columna derecha): abre el capítulo en GitHub, donde puedes cambiarlo y guardarlo. La web se actualiza sola en unos 30 minutos. La guía [Cómo editar y ampliar el libro](https://github.com/pablosancheznunez/retorica-oratoria/blob/main/COMO-EDITAR.md) explica dónde está cada cosa y cómo crear actividades nuevas copiando y adaptando ejemplos.

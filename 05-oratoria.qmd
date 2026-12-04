@@ -184,6 +184,12 @@ digraph {
 Unas 1300, mejor algo menos (1100-1200) para dejar margen a pausas e imprevistos.
 :::
 
+**Intermedio.** Tienes 12 minutos y un guion de 1900 palabras. ¿Qué haces?
+
+::: {.webex-solution boton="Ver solución"}
+A 130-140 palabras por minuto caben unas 1600; sobran unas 300. Recorta el guion antes que acelerar el ritmo: elimina detalles del método o un ejemplo y deja margen para pausas.
+:::
+
 **Avanzado.** Graba un ensayo de tres minutos, analízalo con el laboratorio del capítulo y registra tres mejoras concretas de voz y cuerpo.
 
 ::: {.webex-solution boton="Ver solución"}

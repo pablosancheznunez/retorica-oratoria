@@ -1,0 +1,216 @@
+---
+engine: markdown
+---
+
+# Capítulo 8. Pósteres y formatos breves {#sec-cap8}
+
+::: {.callout-note appearance="default"}
+## Objetivos
+- Diseñar un póster científico que se entienda en pocos segundos.
+- Preparar una presentación de un minuto (*pitch*) sobre tu investigación.
+- Adaptar un mismo mensaje a formatos breves: resumen gráfico, vídeo corto o publicación en redes.
+:::
+
+::: {.callout-note appearance="simple" icon="false"}
+## Glosario del capítulo
+[Póster científico](92-glosario.qmd#gl-poster) · [Mensaje principal](92-glosario.qmd#gl-mensaje-principal) · [Jerarquía visual](92-glosario.qmd#gl-jerarquia) · [Pitch](92-glosario.qmd#gl-pitch) · [Resumen gráfico](92-glosario.qmd#gl-resumen-grafico)
+:::
+
+::: {.callout-tip appearance="simple" icon="false"}
+## Descargas
+[Plantilla de entrega del reto (.qmd)](plantillas/entrega_reto.qmd){.btn .btn-outline-primary .btn-sm download="entrega_reto.qmd"}
+:::
+
+## Lectura obligatoria
+
+::: {.lectura}
+Baron, N. (2010). *Escape from the ivory tower: A guide to making your science matter*. Island Press.
+:::
+
+### Lecturas complementarias {.unnumbered}
+
+- @dudo2016 — Qué objetivos priorizan los científicos cuando comunican con el público, y cuáles olvidan.
+
+## 1. El póster: un anuncio de tu investigación
+
+En una sesión de pósteres, la mayoría de las personas pasan de largo y dedican unos segundos a decidir si se paran. El póster no es un artículo pegado en la pared, sino un **anuncio**: su trabajo es que alguien se detenga y empiece una conversación contigo.
+
+Principios de diseño:
+
+- **Un mensaje principal**, grande y visible desde lejos: la conclusión, no el tema. «Compartir datos se asocia a un 25 % más de citas» funciona mejor que «Datos abiertos y citas».
+- **Jerarquía visual**: lo que hay que leer primero es lo más grande. Título y mensaje, luego figuras, luego texto.
+- **Figuras antes que texto**: una figura bien elegida sustituye a un párrafo. Cada figura con un título que diga lo que muestra.
+- **Poco texto**: frases cortas, listas y nada de párrafos largos. Si alguien quiere el detalle, ofrece un código QR al artículo o al preprint.
+- **Orden de lectura claro**: columnas o bloques numerados, de izquierda a derecha y de arriba abajo.
+
+```{dot}
+//| label: fig-c8-poster
+//| fig-cap: "Jerarquía de un póster: de lo que se ve desde lejos a lo que se lee de cerca."
+//| fig-alt: "Tres niveles: a varios metros se ve el mensaje principal; a un par de metros, las figuras con sus títulos; de cerca, el texto breve, el método y el código QR."
+digraph {
+  bgcolor="white"; pad=0.2; rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#1a4d8f", fontname="Helvetica", fontsize=11];
+  edge [color="#45433f", fontname="Helvetica", fontsize=10];
+  a [label="Desde lejos\nmensaje principal", fillcolor="#eaf6ef"]; b [label="A dos metros\nfiguras con títulos"]; c [label="De cerca\ntexto breve, método, QR"];
+  a -> b [label="se detiene"]; b -> c [label="se acerca"];
+}
+```
+
+## 2. El *pitch* de un minuto
+
+Muchas situaciones piden contar tu investigación en un minuto: una presentación relámpago en un congreso, una conversación en el ascensor, la presentación en una reunión con otro grupo. Una estructura que funciona es la **caja del mensaje** que propone @baron2010, adaptada:
+
+1. **El problema**: ¿qué cuestión aborda tu trabajo, en términos que entienda quien te escucha?
+2. **Por qué importa**: ¿a quién le afecta?
+3. **Lo que has encontrado o vas a hacer**: el resultado o la aproximación, en una frase.
+4. **Los beneficios**: ¿qué cambia gracias a tu trabajo?
+5. **La invitación**: qué quieres que pase después (que lean tu póster, que colaboréis, que te den su opinión).
+
+Se pronuncian unas 130-150 palabras por minuto a un ritmo cómodo: un *pitch* de un minuto cabe en unas 140 palabras.
+
+## Laboratorio: tu *pitch* de un minuto {#lab-c8-pitch}
+
+::: {.laboratorio}
+::: {.laboratorio-etiqueta}
+Laboratorio · se ejecuta en tu navegador
+:::
+
+Rellena cada parte. El laboratorio junta el texto, calcula cuánto tardarías en decirlo a 140 palabras por minuto y te avisa si alguna parte se lleva demasiado espacio.
+
+```{ojs}
+//| echo: false
+{
+  const partes = [["Problema", "Muchos conjuntos de datos científicos se publican sin licencia y nadie sabe si puede reutilizarlos."],
+    ["Por qué importa", "Eso frena la ciencia abierta y desperdicia dinero público invertido en generar datos."],
+    ["Lo que hago", "Estoy desarrollando una herramienta que sugiere la licencia adecuada al depositar los datos."],
+    ["Beneficios", "Los repositorios podrán ofrecerla a sus usuarios y los datos serán reutilizables desde el primer día."],
+    ["Invitación", "Si trabajas en un repositorio, me encantaría probarla contigo."]];
+  const raiz = html`<div><div class="pitch-campos">${partes.map(([n, v], i) => `<label class="pitch-c">${n}<textarea rows="2" data-i="${i}">${v}</textarea></label>`).join("")}</div>
+    <div class="pitch-salida" role="status" aria-live="polite"></div>
+    <style>.pitch-campos{display:grid;gap:.5rem}.pitch-c{display:flex;flex-direction:column;font-weight:600;font-size:.85rem;gap:.2rem}.pitch-c textarea{font-weight:400}.pitch-salida{margin-top:.7rem;border-left:4px solid var(--bs-primary);padding:.5rem .8rem;background:rgba(127,127,127,.06)}</style></div>`;
+  const cuenta = s => s.trim().split(/\s+/).filter(Boolean).length;
+  const pinta = () => {
+    const ts = [...raiz.querySelectorAll("textarea")].map(t => t.value.trim());
+    const n = ts.map(cuenta), tot = n.reduce((a, b) => a + b, 0), seg = Math.round(tot / 140 * 60);
+    const max = n.indexOf(Math.max(...n));
+    raiz.querySelector(".pitch-salida").innerHTML = `<p>${ts.filter(Boolean).join(" ")}</p>
+      <p><strong>${tot} palabras · unos ${seg} segundos</strong> <span class="${seg <= 65 ? "lab-bien" : seg <= 80 ? "lab-medio" : "lab-mal"}" style="font-weight:600">${seg <= 65 ? "· cabe en un minuto" : "· recorta para quedarte en un minuto"}</span></p>
+      ${n[max] > tot * 0.4 && tot > 30 ? `<p class="small">«${partes[max][0]}» ocupa el ${Math.round(100 * n[max] / tot)} % del texto: equilibra las partes.</p>` : ""}
+      ${!ts[4] ? `<p class="small">Falta la invitación: di qué quieres que pase después.</p>` : ""}`;
+  };
+  raiz.addEventListener("input", pinta); pinta();
+  return raiz;
+}
+```
+:::
+
+## 3. Un mensaje, muchos formatos
+
+Una vez que tienes el mensaje principal y el *pitch*, adaptarlo a otros formatos breves es mucho más fácil:
+
+| Formato | Claves |
+|---|---|
+| **Resumen gráfico** | Una sola imagen que cuenta la pregunta, el método y el hallazgo, de izquierda a derecha o de arriba abajo; muy poco texto |
+| **Vídeo corto** (1-3 min) | Empieza por el hallazgo o una pregunta; subtítulos siempre (muchas personas lo ven sin sonido); una idea por plano |
+| **Publicación en redes** | Primera frase con el hallazgo; una figura; enlace a la fuente abierta; evita la jerga y las exageraciones (capítulo 7) |
+| **Presentación relámpago** (3-5 min) | Una idea; tres o cuatro diapositivas con afirmaciones como títulos (capítulo 4) |
+
+: Adaptar el mensaje principal a formatos breves {#tbl-c8-formatos}
+
+@dudo2016 observaron que los científicos suelen priorizar **informar** al público y corregir errores, y dan menos importancia a objetivos como generar confianza o mostrar que comparten valores con su audiencia. En formatos breves, mostrar **por qué te importa** el problema ayuda tanto como el dato.
+
+## Caso práctico resuelto
+
+::: {.callout-note appearance="simple" icon="false"}
+## Rediseñar un póster que nadie leía
+Un doctorando lleva a su primer congreso un póster con el título «Análisis bibliométrico de la producción científica en ciencia abierta (2015-2024)», 1200 palabras en seis bloques de texto y dos tablas.
+
+**Cambios**:
+
+1. **Título como mensaje**: «La producción sobre ciencia abierta se ha triplicado, pero se concentra en cinco países».
+2. **Figura central**: un gráfico de líneas por país que ocupa un tercio del póster.
+3. **Texto**: de 1200 a unas 350 palabras, en listas; el método, en cinco líneas.
+4. **Código QR** al preprint y a los datos.
+5. **Pitch** de 30 segundos preparado para quien se detenga.
+
+En la siguiente sesión se detiene mucha más gente, y dos personas le proponen colaborar.
+:::
+
+## Ejercicios graduados
+
+**Básico.** Convierte este título de póster en un mensaje principal: «Estudio sobre el uso de repositorios institucionales en universidades españolas».
+
+::: {.webex-solution boton="Ver solución"}
+Debe decir el hallazgo. Por ejemplo: «Menos de la mitad del profesorado deposita sus artículos en el repositorio de su universidad» (con el dato real de tu estudio).
+:::
+
+**Intermedio.** Escribe tu *pitch* de un minuto con el laboratorio y grábate diciéndolo. ¿Cuánto has tardado de verdad?
+
+::: {.webex-solution boton="Ver solución"}
+Si tardas mucho más que la estimación, hablas despacio o haces pausas largas (no es malo); si tardas menos, quizá vas demasiado rápido para quien te escucha.
+:::
+
+**Avanzado.** Diseña un póster de tu investigación con los principios del apartado 1 y un resumen gráfico del mismo trabajo. Pide a tres personas que te digan el mensaje principal tras mirarlo diez segundos.
+
+::: {.webex-solution boton="Ver solución"}
+Si las tres personas aciertan el mensaje, la jerarquía funciona. Si no, agranda el mensaje principal y reduce el texto.
+:::
+
+## Actividades
+
+::: {.ordenar #ia-c8-pitch titulo="Ordena un pitch de un minuto"}
+1. El problema
+2. Por qué importa
+3. Lo que has encontrado o vas a hacer
+4. Los beneficios
+5. La invitación
+:::
+
+::: {.clasificar #ia-c8-poster titulo="¿Ayuda o perjudica al póster?" categorias="Ayuda|Perjudica"}
+- Un título que enuncia la conclusión → Ayuda
+- Párrafos largos con todo el método → Perjudica
+- Una figura grande con un título que dice lo que muestra → Ayuda
+- Un código QR al artículo completo → Ayuda
+- Letra pequeña para que quepa todo → Perjudica // Si no cabe, sobra texto.
+- Seis colores de fondo distintos → Perjudica
+:::
+
+## Reto evaluable {#reto-c8}
+
+::: {.callout-important appearance="simple" icon="false"}
+## Reto del capítulo 8 · Tu investigación en formatos breves
+1. Escribe el mensaje principal de tu investigación en una frase.
+2. Prepara y graba un *pitch* de un minuto.
+3. Diseña un póster (o un resumen gráfico) con los principios del apartado 1.
+4. Adapta el mensaje a un vídeo corto o a una publicación en redes y explica qué has cambiado.
+
+**Entrega:** con la [plantilla de entrega](plantillas/entrega_reto.qmd). Este reto **no tiene solución en el libro**.
+:::
+
+## Autoevaluación
+
+Responde a todas las preguntas y pulsa **Mostrar respuestas**. No cuenta para la nota.
+
+::: {.webex-check .webex-box}
+1. El objetivo principal de un póster es {{< mcq "contener todo el artículo" "*que alguien se detenga y empiece una conversación" "decorar la sala" >}}
+2. El título de un póster funciona mejor si enuncia la {{< fitb "conclusión" "conclusion" ignorecase=true >}}
+3. En un póster, las figuras deberían ir después de todo el texto. {{< torf false >}}
+4. A un ritmo cómodo, un minuto de *pitch* equivale a unas {{< mcq "50" "*140" "300" >}} palabras
+5. El *pitch* debe terminar con una invitación a hacer algo. {{< torf true >}}
+6. Los vídeos cortos deberían llevar siempre {{< fitb "subtítulos" "subtitulos" ignorecase=true >}}
+7. Según @dudo2016, los científicos priorizan sobre todo generar confianza. {{< torf false >}}
+8. ¿Qué indica que tres personas no sepan decir el mensaje de tu póster tras mirarlo diez segundos?
+
+{{< longmcq "Que no estaban atentas" "*Que la jerarquía visual no funciona: el mensaje principal no destaca lo suficiente" "Que el póster es demasiado pequeño para el congreso" >}}
+:::
+
+::: {.webex-solution boton="Ver explicaciones"}
+- Es un anuncio; el detalle va en la conversación o en el artículo.
+- El tema no dice qué has encontrado.
+- Las figuras sustituyen texto y atraen a la gente.
+- Entre 130 y 150 palabras por minuto.
+- Di qué quieres que pase después.
+- Mucha gente los ve sin sonido.
+- Priorizan informar y corregir errores.
+- Agranda el mensaje y reduce el texto.
+:::

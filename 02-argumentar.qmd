@@ -171,6 +171,12 @@ digraph {
 Apelación a la popularidad (*ad populum*): que algo sea común no prueba que sea correcto.
 :::
 
+**Intermedio.** Identifica la garantía (*warrant*) en: «Los artículos con datos abiertos reciben más citas (datos), así que conviene compartir los datos (conclusión)».
+
+::: {.webex-solution boton="Ver solución"}
+La garantía implícita es «conviene hacer lo que aumenta las citas» o «las citas reflejan el valor del trabajo». Hacerla explícita permite discutirla: quizá el aumento se deba a otras diferencias entre los artículos.
+:::
+
 **Avanzado.** Reconstruye con el modelo de Toulmin el argumento principal de tu tesis o de un artículo que estés escribiendo.
 
 ::: {.webex-solution boton="Ver solución"}

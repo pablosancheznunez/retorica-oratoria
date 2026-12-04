@@ -118,6 +118,12 @@ digraph {
 «Casi uno de cada cuatro encuestados declaró…», indicando de quién se trata (por ejemplo, doctorandos de catorce universidades).
 :::
 
+**Intermedio.** Prepara una respuesta con la técnica de reconocer, puentear y comunicar a la pregunta «¿No es su estudio demasiado pequeño para sacar conclusiones?».
+
+::: {.webex-solution boton="Ver solución"}
+Por ejemplo: «Es una pregunta razonable (reconocer). Precisamente por eso lo planteamos como estudio piloto (puente): lo que muestra es que el método funciona y qué tamaño necesita el estudio definitivo (mensaje clave).»
+:::
+
 **Avanzado.** Prepara tres mensajes clave y las respuestas a tres preguntas difíciles sobre tu investigación para una entrevista de radio de cinco minutos.
 
 ::: {.webex-solution boton="Ver solución"}

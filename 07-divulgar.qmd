@@ -1,0 +1,232 @@
+---
+engine: markdown
+---
+
+# Capítulo 7. Escribir para divulgar {#sec-cap7}
+
+::: {.callout-note appearance="default"}
+## Objetivos
+- Adaptar la estructura de un texto científico a la de un texto de divulgación: de la pirámide normal a la invertida.
+- Escribir frases claras y medir la legibilidad de un texto en español.
+- Redactar una nota de prensa sin exagerar los resultados.
+:::
+
+::: {.callout-note appearance="simple" icon="false"}
+## Glosario del capítulo
+[Pirámide invertida](92-glosario.qmd#gl-piramide) · [Legibilidad](92-glosario.qmd#gl-legibilidad) · [Lenguaje claro](92-glosario.qmd#gl-lenguaje-claro) · [Nota de prensa](92-glosario.qmd#gl-nota-prensa) · [Exageración](92-glosario.qmd#gl-exageracion)
+:::
+
+::: {.callout-tip appearance="simple" icon="false"}
+## Descargas
+[Plantilla de entrega del reto (.qmd)](plantillas/entrega_reto.qmd){.btn .btn-outline-primary .btn-sm download="entrega_reto.qmd"}
+:::
+
+## Lectura obligatoria
+
+::: {.lectura}
+Fischhoff, B. (2013). [The sciences of science communication](https://doi.org/10.1073/pnas.1213273110). *Proceedings of the National Academy of Sciences*, 110(Suppl. 3), 14033-14039.
+:::
+
+### Lecturas complementarias {.unnumbered}
+
+- @sumner2014 — Las exageraciones de las noticias de salud suelen estar ya en las notas de prensa de las universidades.
+
+## 1. Dar la vuelta a la pirámide
+
+Un artículo científico sigue un orden lógico: contexto, pregunta, método, resultados y, al final, la conclusión. Un texto de divulgación sigue el orden de la **pirámide invertida**: lo más importante primero, porque muchos lectores no pasarán del primer párrafo.
+
+```{dot}
+//| label: fig-c7-piramide
+//| fig-cap: "El orden del artículo científico frente al del texto de divulgación."
+//| fig-alt: "Dos columnas. En el artículo científico: contexto, método, resultados y conclusión, de arriba abajo. En el texto de divulgación: conclusión y por qué importa, resultados clave, cómo se hizo y contexto, de arriba abajo."
+digraph {
+  bgcolor="white"; pad=0.2; rankdir=TB; nodesep=0.6;
+  node [shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#1a4d8f", fontname="Helvetica", fontsize=11, width=2.4];
+  edge [color="#45433f"];
+  subgraph cluster_a { label="Artículo científico"; fontname="Helvetica"; color="#b9c7dc"; a1 [label="Contexto"]; a2 [label="Método"]; a3 [label="Resultados"]; a4 [label="Conclusión", fillcolor="#eaf6ef"]; a1 -> a2 -> a3 -> a4; }
+  subgraph cluster_b { label="Divulgación"; fontname="Helvetica"; color="#b9c7dc"; b1 [label="Conclusión y\npor qué importa", fillcolor="#eaf6ef"]; b2 [label="Resultados clave"]; b3 [label="Cómo se hizo"]; b4 [label="Contexto y límites"]; b1 -> b2 -> b3 -> b4; }
+}
+```
+
+El primer párrafo (la **entradilla**) responde a las preguntas que se haría cualquier lector: qué se ha descubierto, quién, dónde y, sobre todo, **por qué le importa**. El resto amplía, en orden de importancia decreciente. Los **límites** del estudio no desaparecen: van en el texto, en lenguaje sencillo.
+
+## 2. Frases que se entienden a la primera
+
+El **lenguaje claro** no consiste en simplificar las ideas, sino en no complicar la forma. Pautas que funcionan en casi cualquier texto:
+
+| En lugar de… | Mejor… | Por qué |
+|---|---|---|
+| «Se procedió a la realización de un análisis» | «Analizamos» | Verbos en lugar de sustantivos abstractos |
+| «Fue observado por los investigadores que…» | «Los investigadores observaron que…» | Voz activa: se sabe quién hace qué |
+| Frases de 50 palabras con varias subordinadas | Frases de 15-25 palabras | Una idea por frase |
+| «La variable dependiente presentó heterocedasticidad» | «La variación de los datos no era igual en todos los grupos» | Términos técnicos solo si hacen falta, y explicados |
+| «Los resultados son significativos» | «La diferencia es demasiado grande para atribuirla al azar» | «Significativo» se entiende como «importante» |
+
+: Pautas de lenguaje claro {#tbl-c7-claro}
+
+## Laboratorio: medidor de legibilidad {#lab-c7-legibilidad}
+
+::: {.laboratorio}
+::: {.laboratorio-etiqueta}
+Laboratorio · se ejecuta en tu navegador
+:::
+
+Pega un párrafo en español. El laboratorio calcula el índice de **Fernández Huerta** (una adaptación al español de la fórmula de Flesch): cuanto más alto, más fácil de leer. Se basa en la longitud de las palabras (sílabas) y de las frases, así que es **orientativo**: no mide si las ideas están bien explicadas.
+
+```{ojs}
+//| echo: false
+{
+  const ej = "Se procedió a la realización de un análisis de la totalidad de los registros bibliográficos correspondientes a la producción científica institucional, observándose una tendencia creciente en la proporción de documentos depositados en acceso abierto, la cual resulta estadísticamente significativa.";
+  const raiz = html`<div>
+    <label style="display:flex;flex-direction:column;font-weight:600;font-size:.9rem;gap:.3rem">Tu texto<textarea rows="6">${ej}</textarea></label>
+    <div class="leg-salida" role="status" aria-live="polite" style="margin-top:.6rem"></div></div>`;
+  const ta = raiz.querySelector("textarea");
+  const silabas = p => { const w = p.toLowerCase().replace(/[^a-záéíóúüñ]/g, ""); if (!w) return 0;
+    const g = w.match(/[iuü][aeoáéó]|[aeoáéó][iu]|[iu][iu]|[aeiouáéíóúü]/g); return Math.max(1, g ? g.length : 1); };
+  const pinta = () => {
+    const t = ta.value.trim();
+    const frases = t.split(/[.!?¿¡;:]+/).map(s => s.trim()).filter(s => s.split(/\s+/).length > 1 || s.length > 3);
+    const pal = t.split(/\s+/).filter(w => /[a-záéíóúüñ]/i.test(w));
+    if (pal.length < 10) { raiz.querySelector(".leg-salida").innerHTML = "<p>Escribe al menos diez palabras.</p>"; return; }
+    const sil = pal.reduce((s, w) => s + silabas(w), 0), P = 100 * sil / pal.length, F = 100 * Math.max(1, frases.length) / pal.length;
+    const L = 206.84 - 0.60 * P - 1.02 * F, ppf = pal.length / Math.max(1, frases.length);
+    const nivel = L >= 80 ? ["fácil", "lab-bien"] : L >= 60 ? ["normal", "lab-bien"] : L >= 50 ? ["algo difícil", "lab-medio"] : L >= 30 ? ["difícil", "lab-mal"] : ["muy difícil", "lab-mal"];
+    const largas = pal.filter(w => silabas(w) >= 5).map(w => w.replace(/[^a-záéíóúüñ]/gi, ""));
+    const nom = (t.match(/\b\w+(ción|miento|idad)(es)?\b/gi) || []).length;
+    raiz.querySelector(".leg-salida").innerHTML =
+      `<p>Índice: <strong>${L.toFixed(0)}</strong> · <span class="${nivel[1]}" style="font-weight:600">${nivel[0]}</span> · ${pal.length} palabras en ${Math.max(1, frases.length)} ${frases.length === 1 ? "frase" : "frases"} (${ppf.toFixed(0)} palabras por frase).</p>
+      <ul>${ppf > 25 ? "<li>Las frases son largas: divide las que pasen de 25 palabras.</li>" : ""}
+      ${nom >= 3 ? `<li>${nom} sustantivos acabados en -ción, -miento o -idad: prueba a convertirlos en verbos («realización de un análisis» → «analizar»).</li>` : ""}
+      ${largas.length ? `<li>Palabras muy largas: ${[...new Set(largas)].slice(0, 6).join(", ")}.</li>` : ""}</ul>
+      <p class="small">Para un público general, apunta a un índice de 60 o más. Prueba a reescribir el ejemplo con las pautas de la tabla y compara.</p>`;
+  };
+  ta.addEventListener("input", pinta); pinta();
+  return raiz;
+}
+```
+:::
+
+## 3. La nota de prensa: el primer eslabón
+
+Muchas noticias científicas parten de la nota de prensa de una universidad o un centro. @sumner2014 compararon notas de prensa sobre estudios de salud con las noticias que generaron y encontraron que, cuando la nota exageraba (por ejemplo, presentaba una correlación como causa o un resultado en animales como si fuera en personas), las noticias tendían a exagerar también. Quien investiga tiene, por tanto, una responsabilidad directa en la calidad de la cobertura.
+
+Estructura de una nota de prensa:
+
+1. **Titular**: el hallazgo en una frase, sin exagerar.
+2. **Entradilla**: qué, quién, dónde, cuándo y por qué importa.
+3. **Cuerpo**: los resultados principales con cifras comprensibles, cómo se hizo y una cita de la investigadora o el investigador.
+4. **Límites**: qué no demuestra el estudio («es un estudio observacional»; «se ha hecho en ratones»).
+5. **Datos de la publicación**: revista, DOI y contacto.
+
+::: {.callout-warning}
+## Tres exageraciones frecuentes
+- **De la correlación a la causa**: «comer X reduce el riesgo» cuando el estudio solo muestra una asociación.
+- **Del modelo a las personas**: resultados en células o animales presentados como si se aplicaran a humanos.
+- **Del resultado al consejo**: «hay que hacer X» cuando el estudio no evaluó ninguna recomendación.
+:::
+
+## Caso práctico resuelto
+
+::: {.callout-note appearance="simple" icon="false"}
+## De un resumen científico a una entradilla
+**Resumen original** (fragmento): «Mediante un análisis de regresión logística multinivel sobre 4312 artículos, se observó que la disponibilidad de datos abiertos se asociaba positivamente con el número de citas recibidas (OR = 1,25)».
+
+**Problemas para un público general**: términos técnicos (regresión logística multinivel, OR), voz pasiva, falta de «por qué importa».
+
+**Entradilla**: «Los artículos científicos que comparten sus datos reciben más citas que los que no lo hacen, según un estudio que ha analizado más de 4000 publicaciones. Los autores advierten de que el estudio no demuestra que compartir datos *cause* más citas: los grupos que comparten pueden diferir en otros aspectos.»
+
+**Qué se ha hecho**: conclusión primero, cifra redondeada, verbo «reciben» en lugar de la OR y el límite principal en la entradilla.
+:::
+
+## Segundo caso práctico resuelto
+
+::: {.callout-note appearance="simple" icon="false"}
+## Revisar un titular exagerado
+Un gabinete de comunicación propone: «Un estudio demuestra que la tutoría entre iguales acaba con el fracaso escolar».
+
+| Problema | Corrección |
+|---|---|
+| «Demuestra» con un solo estudio | «Un estudio sugiere…» o «Un estudio encuentra…» |
+| «Acaba con» exagera la magnitud | Dar la cifra: «reduce en 10 puntos el porcentaje de suspensos» |
+| No dice dónde ni en quién | «…en 12 institutos de Madrid» |
+
+**Titular revisado**: «La tutoría entre iguales reduce los suspensos en 12 institutos madrileños, según un estudio».
+:::
+
+## Ejercicios graduados
+
+**Básico.** Reescribe con lenguaje claro: «Se llevó a cabo la implementación de una intervención formativa orientada a la mejora de las competencias informacionales».
+
+::: {.webex-solution boton="Ver solución"}
+Por ejemplo: «Organizamos un curso para mejorar la forma en que el alumnado busca y evalúa información». Verbos en lugar de sustantivos, voz activa y palabras comunes.
+:::
+
+**Intermedio.** Toma el resumen de un artículo tuyo y escribe una entradilla de 50-60 palabras con la conclusión primero y un límite. Compara su legibilidad con la del resumen en el laboratorio.
+
+::: {.webex-solution boton="Ver solución"}
+La entradilla debería subir el índice al menos 15-20 puntos. Si no lo hace, busca frases de más de 25 palabras y sustantivos abstractos.
+:::
+
+**Avanzado.** Redacta una nota de prensa completa sobre un estudio (tuyo o publicado) con la estructura del apartado 3 y pide a alguien ajeno a tu área que te diga cuál es el hallazgo principal.
+
+::: {.webex-solution boton="Ver solución"}
+Si la persona no puede decir el hallazgo en una frase, el titular o la entradilla no son lo bastante claros. Comprueba también que no aparece ninguna de las tres exageraciones.
+:::
+
+## Actividades
+
+::: {.clasificar #ia-c7-exag titulo="¿Qué exageración contiene?" categorias="Correlación como causa|Del modelo a las personas|Del resultado al consejo|Ninguna"}
+- «Beber café alarga la vida», a partir de un estudio observacional → Correlación como causa
+- «Un fármaco cura el alzhéimer», a partir de un estudio en ratones → Del modelo a las personas
+- «Los padres deberían limitar las pantallas a una hora», a partir de una encuesta sobre hábitos → Del resultado al consejo
+- «Las personas que leen más duermen mejor, según una encuesta; el estudio no permite saber si una cosa causa la otra» → Ninguna
+:::
+
+::: {.ordenar #ia-c7-nota titulo="Ordena la nota de prensa"}
+1. Titular
+2. Entradilla con qué, quién y por qué importa
+3. Resultados principales con cifras comprensibles
+4. Cómo se hizo y cita de quien investiga
+5. Límites del estudio
+6. Datos de la publicación y contacto
+:::
+
+## Reto evaluable {#reto-c7}
+
+::: {.callout-important appearance="simple" icon="false"}
+## Reto del capítulo 7 · Tu investigación en una nota de prensa
+1. Elige un artículo (tuyo o publicado) y escribe una nota de prensa de 400 palabras con la estructura del apartado 3.
+2. Mide la legibilidad antes y después de revisarla con las pautas de lenguaje claro.
+3. Señala qué límites del estudio has incluido y cómo los has explicado.
+4. Pide a dos personas de fuera de tu área que resuman el hallazgo en una frase y compara con tu titular.
+
+**Entrega:** con la [plantilla de entrega](plantillas/entrega_reto.qmd). Este reto **no tiene solución en el libro**.
+:::
+
+## Autoevaluación
+
+Responde a todas las preguntas y pulsa **Mostrar respuestas**. No cuenta para la nota.
+
+::: {.webex-check .webex-box}
+1. En la pirámide invertida, lo más importante va {{< mcq "al final" "*al principio" "en el medio" >}}
+2. Los límites del estudio deben desaparecer en un texto de divulgación. {{< torf false >}}
+3. «Se procedió a la realización de un análisis» se mejora con el verbo {{< fitb "analizar" "analizamos" "analizó" ignorecase=true >}}
+4. El índice de Fernández Huerta tiene en cuenta {{< mcq "el número de citas" "*la longitud de las palabras y de las frases" "el número de figuras" >}}
+5. Un índice de legibilidad alto garantiza que las ideas estén bien explicadas. {{< torf false >}}
+6. Según @sumner2014, las exageraciones de las noticias suelen estar ya en las notas de {{< fitb "prensa" ignorecase=true >}}
+7. Presentar una asociación como si fuera una causa es una forma de exageración. {{< torf true >}}
+8. ¿Por qué conviene evitar «significativo» en un texto para el público general?
+
+{{< longmcq "Porque es una palabra demasiado larga" "*Porque el público lo entiende como «importante», no como «difícil de atribuir al azar»" "Porque no se usa en ciencia" >}}
+:::
+
+::: {.webex-solution boton="Ver explicaciones"}
+- Muchos lectores no pasan del primer párrafo.
+- Van en el texto, en lenguaje sencillo.
+- Verbos en lugar de sustantivos abstractos.
+- Sílabas por palabra y frases por cada cien palabras.
+- Solo mide la forma, no la claridad de las ideas.
+- Por eso quien investiga es responsable del primer eslabón.
+- Es la primera de las tres exageraciones frecuentes.
+- Se confunde significación estadística con relevancia.
+:::

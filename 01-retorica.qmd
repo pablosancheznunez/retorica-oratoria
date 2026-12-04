@@ -139,6 +139,12 @@ digraph {
 Logos (datos) apoyado en el ethos de la fuente (la OCDE).
 :::
 
+**Intermedio.** ¿Qué apelación usa una investigadora que abre su charla contando que ha trabajado diez años en hospitales antes de investigar?
+
+::: {.webex-solution boton="Ver solución"}
+Ethos: construye su credibilidad con su experiencia. Funciona si es pertinente para el tema; si no, puede parecer una forma de evitar los argumentos.
+:::
+
 **Avanzado.** Analiza con ethos, pathos, logos y kairós la presentación de un artículo de tu campo y propón dos mejoras.
 
 ::: {.webex-solution boton="Ver solución"}

@@ -120,6 +120,12 @@ digraph {
 Ejemplo: «Seguimos a 1200 doctorandos durante cinco años con encuestas semestrales». Resume qué se hizo y por qué es sólido.
 :::
 
+**Intermedio.** Elige la evidencia visual más adecuada para la afirmación «La proporción de artículos en abierto se ha duplicado en diez años».
+
+::: {.webex-solution boton="Ver solución"}
+Un gráfico de líneas con la proporción por año, con el eje de 0 a 100 % y el título igual a la afirmación. No hace falta una tabla con todos los valores.
+:::
+
 **Avanzado.** Rehaz tres diapositivas de una presentación tuya con el enfoque afirmación-evidencia y compáralas antes y después.
 
 ::: {.webex-solution boton="Ver solución"}
