@@ -4,14 +4,14 @@ engine: markdown
 
 # Guía para el profesorado {#sec-guia}
 
-El libro sirve como manual de un taller de doctorado de unas 28-32 horas (ocho sesiones) sobre comunicación oral y escrita de la investigación, o como lectura autónoma. Cada capítulo combina una lectura obligatoria, práctica individual y un reto que se presenta en la sesión siguiente.
+El libro sirve como manual de un taller de doctorado de unas 35-40 horas (diez sesiones) sobre comunicación oral y escrita de la investigación, o como lectura autónoma. Cada capítulo combina una lectura obligatoria, práctica individual y un reto que se presenta en la sesión siguiente.
 
 ## Propuesta de evaluación
 
 | Actividad | Peso orientativo |
 |---|---|
 | Tesis en tres minutos (reto 5), presentada en directo | 30 % |
-| Otros retos evaluables (elegir 4 de 7) | 45 % |
+| Otros retos evaluables (elegir 5 de 9) | 45 % |
 | Retroalimentación por pares a las charlas de los compañeros | 15 % |
 | Autoevaluaciones y participación | 10 % |
 
@@ -19,7 +19,7 @@ La rúbrica común valora la estructura y el argumento (25 %), el uso de la evid
 
 ## Actividades interactivas y laboratorios
 
-Laboratorios sin programar: análisis de ethos, pathos y logos de un texto, constructor de argumentos de Toulmin, mensaje en estructura ABT, medidor de guiones (duración, frases largas y legibilidad de Fernández Huerta), cronómetro de ensayo, medidor de legibilidad para textos de divulgación y constructor de *pitch* de un minuto. Escenarios de decisión: pregunta difícil en un congreso. En el PDF y el EPUB, las actividades aparecen en papel con su solución.
+Laboratorios sin programar: análisis de ethos, pathos y logos de un texto, constructor de argumentos de Toulmin, mensaje en estructura ABT, medidor de guiones (duración, frases largas y legibilidad de Fernández Huerta), cronómetro de ensayo, medidor de legibilidad para textos de divulgación y constructor de *pitch* de un minuto, detector de atenuación e intensificación en artículos y revisor del tono de la carta de respuesta a los revisores. Escenarios de decisión: pregunta difícil en un congreso y comentario de un revisor con el que no estás de acuerdo. En el PDF y el EPUB, las actividades aparecen en papel con su solución.
 
 ## Sesiones de práctica oral
 
@@ -29,7 +29,7 @@ Se recomienda grabar las charlas (con consentimiento) y usar la retroalimentaci�
 
 Las preguntas están exportadas a **Moodle XML** (*Banco de preguntas → Importar → Formato Moodle XML*); cada pregunta conserva su explicación como retroalimentación general.
 
-**Descarga el banco de preguntas:** [todo el libro](moodle/autoevaluacion_todo.xml) · por capítulo: [01](moodle/autoevaluacion_01_retorica.xml) · [02](moodle/autoevaluacion_02_argumentar.xml) · [03](moodle/autoevaluacion_03_persuadir.xml) · [04](moodle/autoevaluacion_04_presentaciones.xml) · [05](moodle/autoevaluacion_05_oratoria.xml) · [06](moodle/autoevaluacion_06_publicos.xml)
+**Descarga el banco de preguntas:** [todo el libro](moodle/autoevaluacion_todo.xml) · por capítulo: [01](moodle/autoevaluacion_01_retorica.xml) · [02](moodle/autoevaluacion_02_argumentar.xml) · [03](moodle/autoevaluacion_03_persuadir.xml) · [04](moodle/autoevaluacion_04_presentaciones.xml) · [05](moodle/autoevaluacion_05_oratoria.xml) · [06](moodle/autoevaluacion_06_publicos.xml) · [07](moodle/autoevaluacion_07_divulgar.xml) · [08](moodle/autoevaluacion_08_formatos_breves.xml) · [09](moodle/autoevaluacion_09_articulo.xml) · [10](moodle/autoevaluacion_10_revision_pares.xml)
 
  Las diapositivas de cada capítulo están en [diapositivas/](diapositivas/index.html){target="_blank"}.
 

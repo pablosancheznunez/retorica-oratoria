@@ -50,6 +50,8 @@ book:
     - 06-publicos.qmd
     - 07-divulgar.qmd
     - 08-formatos-breves.qmd
+    - 09-articulo.qmd
+    - 10-revision-pares.qmd
   appendices:
   - 90-listas.qmd
   - 94-laboratorio.qmd

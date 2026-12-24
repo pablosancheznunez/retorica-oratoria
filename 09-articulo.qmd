@@ -1,0 +1,250 @@
+---
+engine: markdown
+---
+
+# Capítulo 9. Escribir el artículo científico {#sec-cap9}
+
+::: {.callout-note appearance="default"}
+## Objetivos
+- Usar la estructura IMRyD como un argumento: qué promete cada sección y cómo se encadenan.
+- Construir una introducción con los movimientos retóricos del modelo CARS y una discusión que interprete sin exagerar.
+- Ajustar la fuerza de las afirmaciones a la evidencia (atenuación e intensificación) y escribir títulos y resúmenes que se lean.
+:::
+
+::: {.callout-note appearance="simple" icon="false"}
+## Glosario del capítulo
+[IMRyD](92-glosario.qmd#gl-imryd) · [Modelo CARS](92-glosario.qmd#gl-cars) · [Atenuación](92-glosario.qmd#gl-atenuacion) · [Resumen estructurado](92-glosario.qmd#gl-resumen-estructurado) · [Guía de comunicación de estudios](92-glosario.qmd#gl-equator)
+:::
+
+::: {.callout-tip appearance="simple" icon="false"}
+## Descargas
+[Plantilla de entrega del reto (.qmd)](plantillas/entrega_reto.qmd){.btn .btn-outline-primary .btn-sm download="entrega_reto.qmd"}
+:::
+
+## Lectura obligatoria
+
+::: {.lectura}
+Mensh, B.; Kording, K. (2017). [Ten simple rules for structuring papers](https://doi.org/10.1371/journal.pcbi.1005619). *PLoS Computational Biology*, 13(9), e1005619.
+:::
+
+### Lecturas complementarias {.unnumbered}
+
+- @swales1990 — El análisis de géneros académicos y el modelo CARS de las introducciones.
+
+## 1. El artículo como argumento
+
+Un artículo científico no es un informe de todo lo que hiciste: es un **argumento** a favor de una conclusión, con la evidencia necesaria para que el lector la acepte (capítulo 2). @mensh2017 lo resumen en una regla: el artículo debe comunicar **una idea central**, y cada sección, párrafo y figura debe servir a esa idea.
+
+La estructura **IMRyD** (Introducción, Métodos, Resultados y Discusión) se impuso en el siglo XX porque responde, en orden, a las preguntas de un lector escéptico:
+
+| Sección | Pregunta del lector | Qué debe hacer | Forma |
+|---|---|---|---|
+| **Introducción** | ¿Por qué debería importarme? | Situar el problema, mostrar el hueco y anunciar el objetivo | De lo general a lo particular |
+| **Métodos** | ¿Puedo fiarme de cómo lo hiciste? | Permitir evaluar y repetir el estudio | Detallado, en el orden lógico |
+| **Resultados** | ¿Qué encontraste? | Presentar los hallazgos sin interpretarlos | Ordenado por preguntas, con figuras |
+| **Discusión** | ¿Qué significa? | Interpretar, comparar, reconocer límites y concluir | De lo particular a lo general |
+
+: Qué promete cada sección de IMRyD {#tbl-c9-imryd}
+
+```{dot}
+//| label: fig-c9-reloj
+//| fig-cap: "El reloj de arena: el artículo se estrecha hasta el estudio concreto y vuelve a abrirse en la discusión."
+//| fig-alt: "Forma de reloj de arena. Arriba, ancho, la introducción: del campo al problema, al hueco y al objetivo. En el estrechamiento, métodos y resultados del estudio concreto. Abajo, ancho de nuevo, la discusión: interpretación, comparación con la literatura, límites e implicaciones."
+digraph {
+  bgcolor="white"; pad=0.2; rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, color="#1a4d8f"];
+  edge [color="#45433f"];
+  i [label="Introducción\ncampo → problema → hueco → objetivo", fillcolor="#eef3fb", width=4.5];
+  m [label="Métodos", fillcolor="#fff7e0", width=1.8]; r [label="Resultados", fillcolor="#fff7e0", width=1.8];
+  d [label="Discusión\nhallazgo → comparación → límites → implicaciones", fillcolor="#eaf6ef", width=4.5];
+  i -> m -> r -> d;
+}
+```
+
+::: {.callout-tip}
+## Escribe en otro orden del que se lee
+Mucha gente escribe primero los **métodos** (lo que ya hiciste) y los **resultados** (con las figuras ya hechas), después la **discusión** y al final la **introducción** y el **resumen**, cuando ya sabe exactamente qué tiene que anunciar. Un esquema de figuras con sus títulos-afirmación (capítulo 4) es un buen primer borrador del artículo.
+:::
+
+## 2. La introducción: crear un espacio de investigación
+
+@swales1990 analizó cientos de introducciones y encontró que casi todas siguen tres **movimientos** retóricos, que llamó modelo **CARS** (*Create A Research Space*):
+
+| Movimiento | Qué hace | Expresiones típicas |
+|---|---|---|
+| **1. Establecer el territorio** | Mostrar que el tema es importante y resumir lo que se sabe | «En la última década, X se ha convertido en…»; «Numerosos estudios han mostrado…» |
+| **2. Establecer el nicho** | Señalar un hueco, una contradicción o una pregunta abierta | «Sin embargo, se sabe poco sobre…»; «Estos estudios no han considerado…» |
+| **3. Ocupar el nicho** | Anunciar el objetivo, las preguntas y, a veces, el hallazgo principal | «Este trabajo analiza…»; «Nuestros resultados muestran que…» |
+
+: Los tres movimientos del modelo CARS {#tbl-c9-cars}
+
+El movimiento 2 es el que da sentido al artículo: sin hueco, no hay razón para leer. Un error frecuente es una revisión larga de la literatura que nunca llega a decir **qué falta**.
+
+> **(1)** La ciencia abierta se ha convertido en una prioridad de las políticas científicas europeas, y los repositorios institucionales son una de sus infraestructuras principales. **(2)** Sin embargo, apenas hay estudios que midan si los datos depositados en ellos son reutilizables en la práctica. **(3)** Este trabajo evalúa la reutilizabilidad de 400 conjuntos de datos de repositorios españoles según los principios FAIR.
+
+## 3. Métodos y resultados: transparencia y orden
+
+Los **métodos** deben permitir a otra persona evaluar y, en principio, repetir el estudio: diseño, muestra y cómo se obtuvo, instrumentos, procedimiento, análisis y consideraciones éticas. Para muchos diseños existen **guías de comunicación** que enumeran lo que debe incluirse; la red **EQUATOR** las reúne (CONSORT para ensayos, STROBE para estudios observacionales, PRISMA para revisiones sistemáticas, SRQR o COREQ para estudios cualitativos). Usarlas evita olvidos y facilita la revisión por pares (capítulo 10).
+
+En los **resultados**, el orden lo marcan las **preguntas de investigación**, no el orden en que hiciste los análisis. Cada párrafo empieza con el hallazgo y después da la evidencia: «El acceso abierto se asoció con más citas (IRR = 1,37; IC 95 %: 1,15-1,63)», no «En la tabla 3 se presentan los resultados del modelo de Poisson». Interpretar se deja para la discusión.
+
+## 4. La discusión: interpretar sin exagerar
+
+Una discusión eficaz suele seguir este orden:
+
+1. **El hallazgo principal**, en una o dos frases, respondiendo a la pregunta de la introducción.
+2. **Interpretación**: qué puede explicarlo.
+3. **Comparación** con estudios anteriores: qué confirma, qué contradice y por qué podría ser.
+4. **Limitaciones** y cómo afectan a las conclusiones (en algunos campos se tratan en la sección de métodos).
+5. **Implicaciones** para la investigación y la práctica, y **conclusión**.
+
+### Ajustar la fuerza de las afirmaciones
+
+La retórica científica exige **calibrar** cuánto afirmas. La **atenuación** (*hedging*) reduce la fuerza de una afirmación («sugiere», «podría», «parece»); la **intensificación** (*boosting*) la aumenta («demuestra», «sin duda», «claramente»). Ninguna es buena o mala en sí misma: lo correcto es que la fuerza de la frase corresponda a la fuerza de la evidencia. En el capítulo 7 vimos que muchas exageraciones de las noticias científicas ya estaban en las notas de prensa [@sumner2014]; a menudo empiezan en el propio artículo.
+
+| Evidencia | Afirmación calibrada |
+|---|---|
+| Un experimento aleatorizado bien diseñado y replicado | «La intervención **mejora** el rendimiento» |
+| Un estudio observacional con controles | «La intervención **se asocia** con un mejor rendimiento» |
+| Un estudio exploratorio con muestra pequeña | «Los resultados **sugieren** que la intervención **podría** mejorar el rendimiento» |
+
+: La fuerza de la afirmación debe seguir a la de la evidencia {#tbl-c9-calibrar}
+
+## Laboratorio: ¿cuánto afirma tu texto? {#lab-c9-atenuacion}
+
+::: {.laboratorio}
+::: {.laboratorio-etiqueta}
+Laboratorio · se ejecuta en tu navegador; tu texto no sale de él
+:::
+
+Pega un párrafo de tu discusión o de tu resumen. El laboratorio marca las expresiones que **intensifican** y las que **atenúan**, y te recuerda las preguntas que conviene hacerse. Es una ayuda orientativa: no entiende el sentido, solo busca expresiones frecuentes.
+
+```{ojs}
+//| echo: false
+{
+  const intens = ["demuestra", "demuestran", "demostrado", "prueba que", "prueban que", "probado", "sin duda", "claramente", "evidentemente", "obviamente", "siempre", "nunca", "todos los", "todas las", "confirma", "confirman", "establece", "revoluciona", "revolucionario", "por primera vez", "definitivamente", "causa", "provoca"];
+  const aten = ["sugiere", "sugieren", "podría", "podrían", "puede", "pueden", "parece", "parecen", "posiblemente", "probablemente", "indica", "indican", "se asocia", "se asocian", "en parte", "tal vez", "es posible", "apunta", "apuntan"];
+  const ejemplo = "Nuestros resultados demuestran que el acceso abierto causa un aumento de las citas. Sin duda, todas las revistas deberían adoptarlo. Los datos sugieren además que el efecto podría ser mayor en las humanidades.";
+  const raiz = html`<div><label for="c9-texto" class="form-label">Tu párrafo</label>
+    <textarea id="c9-texto" class="form-control" rows="5">${ejemplo}</textarea>
+    <div role="status" aria-live="polite" class="c9-salida" style="margin-top:.7rem"></div>
+    <style>.c9-salida mark.i{background:#fde2d6;color:#5a1d00;padding:0 .15em;border-radius:3px}.c9-salida mark.a{background:#dbe8fb;color:#0b2a5a;padding:0 .15em;border-radius:3px}</style></div>`;
+  const esc = s => s.replace(/[&<>]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;"}[c]));
+  const re = lista => new RegExp("(?<!\\p{L})(" + [...lista].sort((a, b) => b.length - a.length).map(w => w.replace(/ /g, "\\s+")).join("|") + ")(?!\\p{L})", "giu");
+  const pinta = () => {
+    const t = raiz.querySelector("textarea").value;
+    const ni = (t.match(re(intens)) || []).length, na = (t.match(re(aten)) || []).length;
+    let h = esc(t).replace(re(intens), '<mark class="i">$1</mark>');
+    h = h.replace(/(<mark[^>]*>.*?<\/mark>)|([^<]+)/g, (m, mk, txt) => mk ? mk : txt.replace(re(aten), '<mark class="a">$1</mark>'));
+    const consejo = ni > na ? `<p class="lab-mal">Predominan las intensificaciones (${ni} frente a ${na}). ¿Tu diseño permite afirmar causalidad o generalizar a «todos»?</p>`
+      : na > 3 * Math.max(ni, 1) ? `<p class="lab-medio">Muchas atenuaciones (${na}). Si tu evidencia es sólida, demasiada cautela también confunde: afirma con claridad lo que sí muestran tus datos.</p>`
+      : `<p class="lab-bien">Equilibrio razonable (${ni} intensificaciones, ${na} atenuaciones). Comprueba que cada afirmación fuerte tiene evidencia fuerte detrás.</p>`;
+    raiz.querySelector(".c9-salida").innerHTML = `<p style="line-height:1.8">${h}</p><p class="small"><mark class="i">intensifica</mark> · <mark class="a">atenúa</mark></p>${consejo}`;
+  };
+  raiz.addEventListener("input", pinta); pinta();
+  return raiz;
+}
+```
+:::
+
+## 5. Título y resumen: lo que más se lee
+
+La mayoría de los lectores solo leerá el **título** y el **resumen**. Un buen título es **específico** e **informativo**: dice el tema, la población o el contexto y, si es posible, el hallazgo.
+
+| Título poco informativo | Título informativo |
+|---|---|
+| Estudio sobre los repositorios institucionales | La mayoría de los datos de los repositorios institucionales españoles no cumple los principios FAIR |
+| Aproximación al uso de la IA en la universidad | El uso de la IA generativa en las tareas evaluables se duplicó entre 2023 y 2025 en estudiantes de grado |
+
+: Títulos que informan {#tbl-c9-titulos}
+
+El **resumen estructurado** (Objetivo, Métodos, Resultados, Conclusiones) obliga a incluir lo esencial y es cada vez más habitual, también en ciencias sociales. Incluso si la revista pide un resumen corrido, escríbelo con esa secuencia y con **cifras** en los resultados, y termina con la conclusión, no con «se discuten las implicaciones».
+
+## Caso práctico resuelto
+
+::: {.callout-note appearance="simple" icon="false"}
+## Reescribir una discusión que exageraba
+Primer borrador: «Nuestros resultados demuestran que publicar en acceso abierto causa un 37 % más de citas. Por tanto, todas las revistas deberían ser abiertas».
+
+**Problemas**: el estudio es observacional (no permite hablar de causa), no considera el sesgo de selección (los autores pueden elegir abrir sus mejores trabajos) y la recomendación no se deduce solo de este dato.
+
+**Versión revisada**: «En nuestra muestra, los artículos en acceso abierto recibieron un 37 % más de citas que los cerrados, una vez controlados el número de autores y la antigüedad (IRR = 1,37). Este resultado coincide con estudios anteriores sobre la ventaja de citación, aunque, al ser un diseño observacional, no permite descartar que los autores elijan publicar en abierto sus mejores trabajos. Un diseño que asigne el acceso abierto de forma aleatoria permitiría estimar el efecto causal».
+:::
+
+## Ejercicios graduados
+
+**Básico.** Reescribe el título de tu TFG, TFM o último artículo para que diga el hallazgo principal.
+
+::: {.webex-solution boton="Ver solución"}
+Comprueba que el título nombra el tema, el contexto o la población y el resultado, y que no supera unas 15-20 palabras. Si el trabajo aún no tiene resultados, el título puede plantear la pregunta: «¿Son reutilizables los datos de los repositorios españoles?».
+:::
+
+**Intermedio.** Marca los tres movimientos CARS en la introducción de un artículo de tu área. ¿Dónde está el hueco y cómo se expresa?
+
+::: {.webex-solution boton="Ver solución"}
+El movimiento 2 suele empezar con un conector adversativo («sin embargo», «no obstante», «a pesar de») o con expresiones de carencia («se sabe poco», «no se ha estudiado»). Si no lo encuentras, la introducción probablemente no justifica bien el estudio.
+:::
+
+**Avanzado.** Escribe un resumen estructurado de 250 palabras de un estudio tuyo y pásalo por el laboratorio de atenuación. Ajusta las afirmaciones a tu diseño.
+
+::: {.webex-solution boton="Ver solución"}
+Comprueba que los resultados llevan cifras (tamaños del efecto e intervalos), que las conclusiones no afirman causalidad si el diseño no la permite y que la última frase dice qué aporta el estudio, no que «se discutirán» las implicaciones.
+:::
+
+## Actividades
+
+::: {.clasificar #ia-c9-cars titulo="¿Qué movimiento CARS es?" categorias="Establecer el territorio|Establecer el nicho|Ocupar el nicho"}
+- «La evaluación de la investigación se ha transformado en la última década.» → Establecer el territorio
+- «Sin embargo, ningún estudio ha analizado los currículos narrativos en España.» → Establecer el nicho
+- «Este artículo compara los criterios de 12 agencias de evaluación.» → Ocupar el nicho
+- «Estos estudios se han centrado en las ciencias experimentales y han ignorado las humanidades.» → Establecer el nicho
+- «Numerosos trabajos han documentado el uso del factor de impacto en las convocatorias.» → Establecer el territorio
+:::
+
+::: {.clasificar #ia-c9-seccion titulo="¿En qué sección va?" categorias="Introducción|Métodos|Resultados|Discusión"}
+- El tamaño de la muestra y cómo se seleccionó → Métodos
+- La comparación de tus hallazgos con estudios anteriores → Discusión
+- «El 62 % de los conjuntos de datos carecía de licencia.» → Resultados
+- Por qué el problema es importante y qué falta por saber → Introducción
+- Qué consecuencias tienen tus hallazgos para las políticas → Discusión
+:::
+
+## Reto evaluable {#reto-c9}
+
+::: {.callout-important appearance="simple" icon="false"}
+## Reto del capítulo 9 · El esqueleto de tu artículo
+1. Escribe en una frase la idea central de un artículo que estés preparando (o de tu TFG/TFM).
+2. Redacta la introducción en tres párrafos siguiendo los movimientos CARS.
+3. Escribe el resumen estructurado y tres versiones del título; elige una y justifícalo.
+4. Escribe el primer párrafo de la discusión y calibra sus afirmaciones con el laboratorio.
+
+**Entrega:** con la [plantilla de entrega](plantillas/entrega_reto.qmd). Este reto **no tiene solución en el libro**.
+:::
+
+## Autoevaluación
+
+Responde a todas las preguntas y pulsa **Mostrar respuestas**. No cuenta para la nota.
+
+::: {.webex-check .webex-box}
+1. En IMRyD, la sección que interpreta los hallazgos es la {{< mcq "introducción" "resultados" "*discusión" >}}
+2. En los resultados conviene interpretar cada hallazgo a la vez que se presenta. {{< torf false >}}
+3. El modelo de Swales para las introducciones se llama {{< fitb "CARS" ignorecase=true >}}
+4. El movimiento que señala un hueco en la literatura es {{< mcq "establecer el territorio" "*establecer el nicho" "ocupar el nicho" >}}
+5. Usar «sugiere» o «podría» es un ejemplo de {{< mcq "intensificación" "*atenuación" "plagio" >}}
+6. Un estudio observacional permite escribir que una variable «causa» otra. {{< torf false >}}
+7. La red que reúne las guías de comunicación de estudios (CONSORT, STROBE, PRISMA) se llama {{< fitb "EQUATOR" ignorecase=true >}}
+8. ¿Qué hace informativo un título?
+
+{{< longmcq "Que sea corto y general" "*Que diga el tema, el contexto y, si es posible, el hallazgo" "Que incluya la palabra «estudio»" >}}
+:::
+
+::: {.webex-solution boton="Ver explicaciones"}
+- Interpreta, compara, reconoce límites y concluye.
+- La interpretación se reserva para la discusión.
+- *Create A Research Space*.
+- Sin nicho no hay razón para el estudio.
+- La atenuación reduce la fuerza de la afirmación.
+- Solo permite hablar de asociación.
+- *Enhancing the QUAlity and Transparency Of health Research*.
+- El lector decide con el título si sigue leyendo.
+:::

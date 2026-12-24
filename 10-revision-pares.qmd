@@ -1,0 +1,257 @@
+---
+engine: markdown
+---
+
+# Capítulo 10. La revisión por pares: escribir y responder informes {#sec-cap10}
+
+::: {.callout-note appearance="default"}
+## Objetivos
+- Conocer los modelos de revisión por pares (anónima, doble anónima, abierta) y qué esperan los editores de un informe.
+- Escribir un informe de revisión útil, específico y respetuoso.
+- Responder a los revisores con una carta clara que convenza al editor, también cuando no estás de acuerdo.
+:::
+
+::: {.callout-note appearance="simple" icon="false"}
+## Glosario del capítulo
+[Revisión por pares](92-glosario.qmd#gl-revision-pares) · [Revisión doble anónima](92-glosario.qmd#gl-doble-anonima) · [Revisión abierta](92-glosario.qmd#gl-revision-abierta) · [Informe de revisión](92-glosario.qmd#gl-informe-revision) · [Carta de respuesta](92-glosario.qmd#gl-carta-respuesta)
+:::
+
+::: {.callout-tip appearance="simple" icon="false"}
+## Descargas
+[Plantilla de entrega del reto (.qmd)](plantillas/entrega_reto.qmd){.btn .btn-outline-primary .btn-sm download="entrega_reto.qmd"}
+:::
+
+## Lectura obligatoria
+
+::: {.lectura}
+Noble, W. S. (2017). [Ten simple rules for writing a response to reviewers](https://doi.org/10.1371/journal.pcbi.1005730). *PLoS Computational Biology*, 13(10), e1005730.
+:::
+
+### Lecturas complementarias {.unnumbered}
+
+- @rosshellauer2017 — Qué se entiende por «revisión abierta»: siete rasgos distintos que a menudo se confunden.
+
+## 1. Un género retórico con tres lectores
+
+La revisión por pares es una conversación entre tres partes con intereses distintos: los **autores**, que quieren publicar; los **revisores**, que evalúan voluntariamente y con poco tiempo; y el **editor**, que decide. Tanto el informe del revisor como la carta de respuesta de los autores son textos **persuasivos** (capítulo 3) cuyo destinatario principal es el editor.
+
+| Modelo | Quién conoce a quién | Ventaja | Inconveniente |
+|---|---|---|---|
+| **Anónima** (simple ciego) | Los revisores conocen a los autores, no al revés | Libertad para criticar | Posibles sesgos hacia autores conocidos o instituciones |
+| **Doble anónima** | Nadie conoce a nadie | Reduce algunos sesgos | El anonimato es difícil en campos pequeños |
+| **Abierta** | Identidades conocidas; a veces se publican los informes | Transparencia y reconocimiento del trabajo de revisión | Puede inhibir críticas a personas con poder |
+
+: Modelos de revisión por pares {#tbl-c10-modelos}
+
+@rosshellauer2017 mostró que «revisión abierta» se usa para cosas muy distintas: identidades abiertas, informes publicados, participación de cualquier lector, revisión antes de publicar o después (*post-publication*), entre otras. Al elegir revista, comprueba qué modelo usa exactamente.
+
+```{dot}
+//| label: fig-c10-flujo
+//| fig-cap: "El recorrido de un manuscrito por la revisión por pares."
+//| fig-alt: "Flujo: envío, revisión editorial (con posible rechazo directo), asignación de revisores, informes, decisión del editor con cuatro salidas: aceptar, revisiones menores, revisiones mayores o rechazar. Las revisiones vuelven al autor, que responde con la carta y el manuscrito revisado, y el ciclo se repite."
+digraph {
+  bgcolor="white"; pad=0.2; rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#1a4d8f", fontname="Helvetica", fontsize=10];
+  edge [color="#45433f", fontname="Helvetica", fontsize=9];
+  a [label="Envío"]; b [label="Revisión\neditorial"]; c [label="Revisores\n(2-3 informes)"]; d [label="Decisión\ndel editor", fillcolor="#fff7e0"];
+  x [label="Rechazo\ndirecto", fillcolor="#fdecea"]; ok [label="Aceptar", fillcolor="#eaf6ef"]; rev [label="Revisiones\nmenores o mayores"]; no [label="Rechazar", fillcolor="#fdecea"];
+  resp [label="Carta de respuesta\n+ versión revisada"];
+  a -> b -> c -> d; b -> x [style=dashed]; d -> ok; d -> rev; d -> no; rev -> resp -> d [label="nueva ronda"];
+}
+```
+
+## 2. Escribir un informe de revisión
+
+Revisar es también una forma de aprender a escribir: ves los errores de otros con más claridad que los propios. Un informe útil tiene una estructura previsible:
+
+1. **Resumen del manuscrito** en tus palabras (3-5 líneas). Demuestra que lo has entendido y permite al autor detectar si algo se malinterpreta.
+2. **Valoración general**: aportación, solidez y si las conclusiones se siguen de los datos.
+3. **Comentarios principales** (*major*): los problemas que afectan a las conclusiones (diseño, análisis, interpretación). Numerados, cada uno con el problema, por qué importa y una sugerencia.
+4. **Comentarios menores** (*minor*): claridad, figuras, referencias, erratas.
+5. **Recomendación** al editor, normalmente en un apartado confidencial.
+
+::: {.callout-important}
+## Principios del buen revisor
+- **Específico**: «La conclusión del párrafo 3 de la discusión habla de causalidad, pero el diseño es transversal», no «la discusión es floja».
+- **Constructivo**: cada crítica, con una sugerencia de mejora cuando sea posible.
+- **Respetuoso**: critica el texto, nunca a las personas; escribe lo que firmarías con tu nombre.
+- **Dentro de tu competencia**: si no puedes evaluar una parte (por ejemplo, un análisis estadístico), díselo al editor.
+- **Confidencial e íntegro**: no uses las ideas ni los datos del manuscrito; declara los conflictos de interés; no subas el manuscrito a herramientas de IA, que muchas revistas prohíben por confidencialidad.
+:::
+
+| Comentario poco útil | Comentario útil |
+|---|---|
+| «La muestra es pequeña.» | «Con 40 participantes por grupo, el estudio tiene una potencia de en torno al 50 % para detectar un efecto mediano (d = 0,45). Sugiero informar del análisis de potencia y presentar el resultado nulo como no concluyente, no como ausencia de efecto.» |
+| «El inglés es malo.» | «Algunas frases largas dificultan la lectura (por ejemplo, la primera del apartado 2.3). Una revisión lingüística mejoraría la claridad.» |
+| «Faltan referencias.» | «La introducción no menciona los estudios sobre la ventaja de citación del acceso abierto, directamente relacionados con la hipótesis 2 (por ejemplo, revisiones recientes sobre el tema).» |
+
+: Comentarios de revisión: de vagos a útiles {#tbl-c10-comentarios}
+
+## 3. Responder a los revisores
+
+Recibir revisiones mayores es una **buena noticia**: el editor está dispuesto a publicar si resuelves los problemas. @noble2017 propone reglas sencillas para la carta de respuesta:
+
+- **Agradece** con brevedad y sin exagerar.
+- **Copia cada comentario** completo y responde debajo, punto por punto, sin saltarte ninguno.
+- **Di qué has cambiado y dónde** (página, línea, sección), y cita el nuevo texto.
+- **Haz el trabajo**: casi siempre es más fácil hacer el análisis que piden que argumentar por qué no hace falta.
+- **Cuando no estés de acuerdo**, explícalo con respeto y con evidencia, y si es posible haz una concesión parcial (por ejemplo, añadir una limitación).
+- **Escribe para el editor**: debe poder comprobar, solo con la carta, que has atendido cada punto.
+
+> **Comentario 2.3.** Los autores afirman que el acceso abierto aumenta las citas, pero el diseño es observacional.
+>
+> **Respuesta.** Agradecemos la observación, que compartimos. Hemos sustituido «aumenta» por «se asocia con» en el resumen (línea 18) y en la discusión (página 14, líneas 402-405), y hemos añadido al apartado de limitaciones el posible sesgo de selección: «Al tratarse de un diseño observacional, no podemos descartar que los autores elijan publicar en abierto sus trabajos de mayor calidad…».
+
+## Laboratorio: revisa el tono de tu respuesta {#lab-c10-tono}
+
+::: {.laboratorio}
+::: {.laboratorio-etiqueta}
+Laboratorio · se ejecuta en tu navegador; tu texto no sale de él
+:::
+
+Escribe la respuesta a un comentario de un revisor. El laboratorio comprueba si indicas **dónde** has hecho el cambio, si **citas** el nuevo texto y si hay expresiones que pueden sonar defensivas.
+
+```{ojs}
+//| echo: false
+{
+  const defensivas = ["obviamente", "evidentemente", "como ya decíamos", "como ya se dice", "el revisor no ha entendido", "el revisor no ha leído", "no ha entendido", "es falso", "no tiene sentido", "claramente", "sorprendente que", "simplemente"];
+  const ejemplo = "Obviamente el revisor no ha entendido el diseño, que ya se explicaba en los métodos. Aun así, hemos añadido una frase.";
+  const raiz = html`<div><label for="c10-resp" class="form-label">Tu respuesta al comentario</label>
+    <textarea id="c10-resp" class="form-control" rows="5">${ejemplo}</textarea>
+    <div role="status" aria-live="polite" class="c10-sal" style="margin-top:.7rem"></div></div>`;
+  const pinta = () => {
+    const t = raiz.querySelector("textarea").value, tl = t.toLowerCase();
+    const def0 = defensivas.filter(d => tl.includes(d)); const def = def0.filter(d => !def0.some(o => o !== d && o.includes(d)));
+    const donde = /(p[áa]gina|l[íi]nea|apartado|secci[óo]n|tabla|figura|p\.\s?\d|l\.\s?\d)/i.test(t);
+    const cita = /[«"“].{15,}[»"”]/.test(t);
+    const agradece = /(agradec|gracias)/i.test(t);
+    const fila = (ok, txt) => `<li class="${ok ? "lab-bien" : "lab-mal"}">${ok ? "✓" : "✗"} ${txt}</li>`;
+    const n = [def.length === 0, donde, cita, agradece].filter(Boolean).length;
+    raiz.querySelector(".c10-sal").innerHTML = `<ul style="list-style:none;padding-left:0">
+      ${fila(def.length === 0, def.length ? `Expresiones que pueden sonar defensivas: <strong>${def.join(", ")}</strong>` : "Sin expresiones defensivas")}
+      ${fila(donde, donde ? "Indicas dónde está el cambio" : "Indica dónde está el cambio (página, línea, apartado)")}
+      ${fila(cita, cita ? "Citas el texto nuevo" : "Cita entre comillas el texto nuevo o modificado")}
+      ${fila(agradece, agradece ? "Agradeces el comentario" : "Un agradecimiento breve ayuda al tono")}
+      </ul><p class="${n === 4 ? "lab-bien" : n >= 2 ? "lab-medio" : "lab-mal"}"><strong>${n} de 4</strong></p>`;
+  };
+  raiz.addEventListener("input", pinta); pinta();
+  return raiz;
+}
+```
+:::
+
+## 4. Cuando la respuesta es un rechazo
+
+El rechazo es la experiencia más común de quien publica, incluso en revistas de prestigio. Antes de enviar a otra revista: espera un día antes de releer los informes; separa las críticas que mejoran el trabajo de las que dependen de la revista; revisa el manuscrito con ellas; y elige la nueva revista por su ajuste con el tema, no solo por su prestigio. El capítulo 7 de *Inteligencia emocional para investigar* trata la parte emocional del rechazo.
+
+## Caso práctico resuelto
+
+::: {.callout-note appearance="simple" icon="false"}
+## Una ronda de revisiones mayores
+Una investigadora recibe tres informes: el revisor 1 pide un análisis adicional; el revisor 2 cuestiona la interpretación causal; el revisor 3 propone citar cinco trabajos, tres de ellos del propio revisor.
+
+1. **Organiza** los comentarios en una tabla: comentario, acción (hecho, parcial, no), dónde y quién se encarga.
+2. **Revisor 1**: hace el análisis y lo añade como material suplementario; resume el resultado en la carta.
+3. **Revisor 2**: acepta la crítica y reformula las conclusiones (como en el ejemplo de la sección 3).
+4. **Revisor 3**: incorpora las dos referencias pertinentes y, sobre las demás, explica con respeto que no están relacionadas con la pregunta. Si la presión para citar parece indebida, puede comentarlo en confidencia al editor.
+5. **Carta** de 6 páginas, punto por punto, y versión del manuscrito con los cambios marcados.
+
+El artículo se acepta tras revisiones menores.
+:::
+
+## Ejercicios graduados
+
+**Básico.** Convierte este comentario en uno útil: «La metodología no está clara».
+
+::: {.webex-solution boton="Ver solución"}
+Por ejemplo: «El apartado 2.2 no explica cómo se seleccionaron las 200 revistas ni en qué fecha se consultaron sus políticas. Sugiero añadir los criterios de selección y la fecha de consulta para que el estudio pueda repetirse».
+:::
+
+**Intermedio.** Escribe la respuesta a un revisor que pide ampliar la muestra, algo que no puedes hacer.
+
+::: {.webex-solution boton="Ver solución"}
+Agradece, reconoce el valor de la sugerencia, explica por qué no es posible (tiempo, acceso, financiación) y ofrece una alternativa: un análisis de sensibilidad, una discusión de la potencia o una limitación explícita en el texto, citando dónde la has añadido.
+:::
+
+**Avanzado.** Busca un artículo con revisión abierta publicada (por ejemplo, en *F1000Research*, *eLife* o *PeerJ*) y analiza los informes y la respuesta de los autores con los criterios de este capítulo.
+
+::: {.webex-solution boton="Ver solución"}
+Fíjate en si los revisores resumen el trabajo, distinguen comentarios principales y menores, y proponen soluciones; y en si los autores responden punto por punto e indican dónde cambiaron el texto. Anota qué estrategias te parecen más persuasivas.
+:::
+
+## Actividades
+
+::: {.clasificar #ia-c10-tipo titulo="¿Comentario principal o menor?" categorias="Principal|Menor"}
+- Las conclusiones afirman causalidad con un diseño transversal → Principal
+- La figura 2 no tiene unidades en el eje vertical → Menor
+- El análisis no tiene en cuenta que los datos están anidados en centros → Principal
+- Hay una errata en la referencia de Pérez (2021) → Menor
+- La muestra excluye sin justificación a la mitad de los participantes → Principal
+:::
+
+::: {.ordenar #ia-c10-informe titulo="Ordena las partes de un informe de revisión"}
+1. Resumen del manuscrito
+2. Valoración general
+3. Comentarios principales
+4. Comentarios menores
+5. Recomendación al editor
+:::
+
+::: {.escenario #ia-c10-conflicto titulo="Un comentario con el que no estás de acuerdo"}
+
+### El comentario {#c10e-inicio}
+Un revisor pide que elimines un análisis cualitativo porque, en su opinión, «no aporta nada». Tú crees que es central.
+
+- [Eliminarlo para no discutir](#c10e-elimina)
+- [Responder que el revisor se equivoca](#c10e-choca)
+- [Explicar su función y reforzarlo](#c10e-explica)
+
+### Eliminarlo {#c10e-elimina .final .regular}
+El editor queda satisfecho, pero el artículo pierde una parte que considerabas importante. Ceder siempre no es necesario: la carta es el lugar para argumentar.
+
+### Chocar {#c10e-choca .final .mal}
+Una respuesta como «el revisor se equivoca» pone al editor en una posición difícil y suele acabar en otra ronda o en un rechazo.
+
+### Explicar y reforzar {#c10e-explica .final .bien}
+Agradeces el comentario, explicas qué pregunta responde el análisis y por qué los datos cuantitativos no bastan, y lo haces más visible (un párrafo en la introducción y una tabla resumen). Indicas dónde están los cambios. El editor acepta tu argumento.
+:::
+
+## Reto evaluable {#reto-c10}
+
+::: {.callout-important appearance="simple" icon="false"}
+## Reto del capítulo 10 · Revisar y responder
+1. Elige un preprint reciente de tu área (por ejemplo, en arXiv, SocArXiv o SciELO Preprints).
+2. Escribe un informe de revisión completo con la estructura de la sección 2 (máximo dos páginas).
+3. Imagina que eres el autor: escribe la carta de respuesta a tres de tus comentarios, incluido uno con el que no estés de acuerdo.
+4. Pasa las respuestas por el laboratorio de tono y explica qué cambiaste.
+
+**Entrega:** con la [plantilla de entrega](plantillas/entrega_reto.qmd). Este reto **no tiene solución en el libro**.
+:::
+
+## Autoevaluación
+
+Responde a todas las preguntas y pulsa **Mostrar respuestas**. No cuenta para la nota.
+
+::: {.webex-check .webex-box}
+1. En la revisión doble anónima {{< mcq "los revisores conocen a los autores" "*ni autores ni revisores conocen la identidad del otro" "los informes se publican" >}}
+2. «Revisión abierta» significa siempre lo mismo en todas las revistas. {{< torf false >}}
+3. Un informe de revisión suele empezar con un {{< fitb "resumen" ignorecase=true >}} del manuscrito
+4. Los problemas que afectan a las conclusiones son comentarios {{< mcq "menores" "*principales" "editoriales" >}}
+5. Es aceptable subir un manuscrito en revisión a una herramienta de IA para que redacte el informe. {{< torf false >}}
+6. En la carta de respuesta hay que indicar dónde se ha hecho cada cambio. {{< torf true >}}
+7. El destinatario principal de la carta de respuesta es el {{< mcq "revisor más crítico" "*editor" "lector final" >}}
+8. ¿Cómo responder a un comentario con el que no estás de acuerdo?
+
+{{< longmcq "Ignorarlo" "*Explicar con respeto y evidencia por qué, y ofrecer si es posible una concesión parcial" "Decir que el revisor no ha entendido el trabajo" >}}
+:::
+
+::: {.webex-solution boton="Ver explicaciones"}
+- En la simple, los revisores conocen a los autores.
+- Hay al menos siete rasgos distintos.
+- Demuestra que se ha entendido el trabajo.
+- Diseño, análisis, interpretación.
+- El manuscrito es confidencial.
+- El editor debe poder comprobarlo.
+- Es quien decide.
+- El tono respetuoso persuade al editor.
+:::

@@ -149,3 +149,33 @@ Presentación muy breve (en torno a un minuto) de una investigación o una idea,
 
 ### Resumen gráfico {#gl-resumen-grafico}
 Imagen única que resume la pregunta, el método y el hallazgo de un trabajo. → [Capítulo 8](08-formatos-breves.qmd)
+
+### IMRyD {#gl-imryd}
+Estructura del artículo científico: Introducción, Métodos, Resultados y Discusión. → [Capítulo 9](09-articulo.qmd)
+
+### Modelo CARS {#gl-cars}
+Modelo de Swales (Create A Research Space) con tres movimientos retóricos de las introducciones: establecer el territorio, establecer el nicho y ocuparlo. → [Capítulo 9](09-articulo.qmd)
+
+### Atenuación {#gl-atenuacion}
+Recursos que reducen la fuerza de una afirmación (sugiere, podría, parece) para ajustarla a la evidencia (hedging). → [Capítulo 9](09-articulo.qmd)
+
+### Resumen estructurado {#gl-resumen-estructurado}
+Resumen dividido en apartados fijos, como Objetivo, Métodos, Resultados y Conclusiones. → [Capítulo 9](09-articulo.qmd)
+
+### Guía de comunicación de estudios {#gl-equator}
+Lista de elementos que debe incluir un artículo según su diseño (CONSORT, STROBE, PRISMA), reunidas por la red EQUATOR. → [Capítulo 9](09-articulo.qmd)
+
+### Revisión por pares {#gl-revision-pares}
+Evaluación de un manuscrito por especialistas del campo antes (o después) de su publicación. → [Capítulo 10](10-revision-pares.qmd)
+
+### Revisión doble anónima {#gl-doble-anonima}
+Modelo de revisión en el que ni los autores ni los revisores conocen la identidad del otro. → [Capítulo 10](10-revision-pares.qmd)
+
+### Revisión abierta {#gl-revision-abierta}
+Conjunto de prácticas de revisión transparentes: identidades conocidas, informes publicados o participación abierta, entre otras. → [Capítulo 10](10-revision-pares.qmd)
+
+### Informe de revisión {#gl-informe-revision}
+Texto en que un revisor resume el manuscrito, lo valora, enumera comentarios principales y menores y hace una recomendación. → [Capítulo 10](10-revision-pares.qmd)
+
+### Carta de respuesta {#gl-carta-respuesta}
+Documento en que los autores responden punto por punto a los revisores e indican los cambios realizados. → [Capítulo 10](10-revision-pares.qmd)
