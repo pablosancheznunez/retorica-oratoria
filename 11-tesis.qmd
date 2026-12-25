@@ -1,0 +1,212 @@
+---
+engine: markdown
+---
+
+# Capítulo 11. Escribir la tesis doctoral {#sec-cap11}
+
+::: {.callout-note appearance="default"}
+## Objetivos
+- Elegir entre una tesis monográfica y una tesis por compendio de publicaciones, y conocer la estructura de cada una.
+- Construir el hilo argumental que da unidad a la tesis: pregunta general, capítulos y contribución.
+- Planificar la escritura con plazos realistas y escribir las partes que más se descuidan (introducción general y conclusiones).
+:::
+
+::: {.callout-note appearance="simple" icon="false"}
+## Glosario del capítulo
+[Tesis monográfica](92-glosario.qmd#gl-monografica) · [Tesis por compendio](92-glosario.qmd#gl-compendio) · [Hilo argumental](92-glosario.qmd#gl-hilo) · [Contribución original](92-glosario.qmd#gl-contribucion) · [Capítulo puente](92-glosario.qmd#gl-puente)
+:::
+
+::: {.callout-tip appearance="simple" icon="false"}
+## Descargas
+[Plantilla de entrega del reto (.qmd)](plantillas/entrega_reto.qmd){.btn .btn-outline-primary .btn-sm download="entrega_reto.qmd"}
+:::
+
+## Lectura obligatoria
+
+::: {.lectura}
+Paltridge, B. (2002). [Thesis and dissertation writing: An examination of published advice and actual practice](https://doi.org/10.1016/S0889-4906(00)00025-9). *English for Specific Purposes*, 21(2), 125-143.
+:::
+
+## 1. Dos formatos, una misma exigencia
+
+Una tesis doctoral debe demostrar que has hecho una **contribución original** al conocimiento con un método riguroso, y presentarla como un **todo coherente**. En España, la normativa de cada universidad permite dos formatos principales:
+
+| Formato | Estructura | Ventajas | Riesgos |
+|---|---|---|---|
+| **Monográfica** | Introducción, marco teórico, metodología, capítulos de resultados, discusión y conclusiones | Argumento unitario y desarrollado | Publicar después exige reescribir en formato artículo |
+| **Por compendio** | Introducción general, los artículos publicados o aceptados, discusión general y conclusiones | Publicaciones durante el doctorado | Parecer una colección de artículos sin hilo común |
+
+: Tesis monográfica y por compendio {#tbl-c11-formatos}
+
+@paltridge2002 comparó los manuales de escritura de tesis con tesis reales y encontró mucha más variedad de estructuras de lo que sugieren los manuales: además de la estructura IMRyD «ampliada», abundan las tesis organizadas por temas y las compuestas por artículos. Lo importante no es seguir un molde, sino que la estructura sirva al argumento.
+
+::: {.callout-warning}
+## Revisa la normativa de tu programa
+Los requisitos del compendio (número de artículos, indexación de las revistas, posición en la autoría, renuncia de los coautores) y de las menciones internacional o industrial varían entre universidades y programas. Consulta la normativa vigente de tu escuela de doctorado antes de decidir el formato.
+:::
+
+## 2. El hilo argumental
+
+Lo que convierte varios estudios en una tesis es el **hilo argumental**: una pregunta general que los estudios responden por partes, de modo que juntos dicen más que por separado.
+
+```{dot}
+//| label: fig-c11-hilo
+//| fig-cap: "El hilo argumental de una tesis por compendio."
+//| fig-alt: "Una caja superior con la pregunta general de la tesis, de la que salen tres flechas hacia tres estudios, cada uno con su pregunta específica. Los tres convergen en una caja inferior: discusión general y contribución de la tesis."
+digraph {
+  bgcolor="white"; pad=0.2; rankdir=TB;
+  node [shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#1a4d8f", fontname="Helvetica", fontsize=10];
+  edge [color="#45433f"];
+  p [label="Pregunta general\n¿Por qué los investigadores comparten o no sus datos?", fillcolor="#fff7e0"];
+  a [label="Estudio 1\n¿Cuántos comparten?\n(bibliométrico)"]; b [label="Estudio 2\n¿Qué dicen las políticas?\n(análisis documental)"]; c [label="Estudio 3\n¿Qué opinan?\n(encuesta)"];
+  d [label="Discusión general\ncontribución conjunta", fillcolor="#eaf6ef"];
+  p -> a; p -> b; p -> c; a -> d; b -> d; c -> d;
+}
+```
+
+Herramientas para construirlo:
+
+- Una **frase de contribución**: «Esta tesis muestra que…» en una o dos frases. Si no puedes escribirla, el hilo aún no está claro.
+- La **introducción general** plantea la pregunta, revisa el estado de la cuestión que comparten los estudios, explica cómo responde cada uno y adelanta la contribución.
+- **Párrafos o capítulos puente** entre artículos: qué dejó abierto el anterior y por qué el siguiente lo aborda.
+- La **discusión general** no resume los artículos: los **integra** (qué dicen juntos), los compara con la literatura, reconoce los límites comunes y propone implicaciones.
+
+## 3. Planificar la escritura
+
+La escritura de la tesis suele llevar más tiempo del previsto. Planifica hacia atrás desde la fecha de depósito y reserva tiempo para la revisión de la dirección, que necesita semanas, y para los trámites.
+
+## Laboratorio: el ritmo de escritura que necesitas {#lab-c11-ritmo}
+
+::: {.laboratorio}
+::: {.laboratorio-etiqueta}
+Laboratorio · cálculo en tu navegador
+:::
+
+Indica cuántas palabras te faltan, cuántas semanas quedan hasta la entrega a la dirección y cuántas sesiones de escritura puedes hacer cada semana.
+
+```{ojs}
+//| echo: false
+rango = window.Lab.rango
+viewof pal11 = rango("Palabras que faltan", [2000, 120000], {step: 1000, value: 40000, formato: x => x.toLocaleString("es-ES")})
+viewof sem11 = rango("Semanas hasta la entrega a la dirección", [2, 104], {value: 30})
+viewof ses11 = rango("Sesiones de escritura por semana", [1, 10], {value: 4})
+```
+
+```{ojs}
+//| echo: false
+{
+  const util = Math.max(1, Math.floor(sem11 * 0.8)), porSem = pal11 / util, porSes = porSem / ses11;
+  const f = x => Math.round(x).toLocaleString("es-ES");
+  const d = html`<div role="status"></div>`;
+  d.innerHTML = `<p>Contando un 20 % de semanas perdidas (revisiones, imprevistos): <strong>${util}</strong> semanas útiles.</p>
+    <p>Necesitas unas <strong>${f(porSem)}</strong> palabras por semana, es decir, <strong>${f(porSes)}</strong> por sesión.</p>
+    <p class="${porSes <= 500 ? "lab-bien" : porSes <= 900 ? "lab-medio" : "lab-mal"}">${porSes <= 500 ? "Un ritmo sostenible con sesiones de una o dos horas." : porSes <= 900 ? "Exigente: protege bien las sesiones y empieza por las partes más fáciles." : "Poco realista: habla con tu dirección para ajustar el alcance o el calendario."}</p>`;
+  return d;
+}
+```
+:::
+
+| Fase | Recomendación |
+|---|---|
+| **Índice comentado** | Antes de escribir, un índice con una frase por sección; revísalo con la dirección |
+| **Capítulos de resultados primero** | Son lo que mejor conoces; los artículos publicados ya están escritos |
+| **Introducción general y discusión al final** | Cuando sabes exactamente qué tienes que anunciar e integrar |
+| **Revisión** | Una lectura completa de principio a fin para comprobar el hilo, la terminología y las referencias cruzadas |
+| **Formato** | Plantilla de la universidad desde el principio y gestor de referencias (Zotero) |
+
+: Fases de la escritura de la tesis {#tbl-c11-fases}
+
+## 4. Las conclusiones
+
+Las conclusiones son lo que más leen los miembros del tribunal después del resumen. Deben responder a la **pregunta general**, enumerar las **contribuciones** (teóricas, metodológicas, empíricas, prácticas), reconocer las **limitaciones** y proponer **líneas futuras**. Evita repetir la discusión o introducir resultados nuevos.
+
+## Caso práctico resuelto
+
+::: {.callout-note appearance="simple" icon="false"}
+## Tres artículos en busca de una tesis
+Una doctoranda tiene tres artículos publicados sobre datos abiertos: uno bibliométrico, uno sobre políticas de revistas y uno con una encuesta. Su primera introducción general era un resumen de los tres.
+
+1. **Frase de contribución**: «Esta tesis muestra que la escasa compartición de datos en ciencias sociales se explica menos por la falta de políticas que por la ausencia de incentivos en la evaluación».
+2. **Introducción general** reescrita: pregunta, marco común (economía de los incentivos en ciencia), papel de cada artículo y contribución adelantada.
+3. **Puentes** de una página entre artículos.
+4. **Discusión general** que integra: el estudio 1 muestra el problema, el 2 descarta una explicación y el 3 apunta a la evaluación.
+5. **Resultado**: el tribunal destaca la coherencia del conjunto.
+:::
+
+## Ejercicios graduados
+
+**Básico.** Escribe la frase de contribución de tu tesis (o de tu TFM) en menos de 40 palabras.
+
+::: {.webex-solution boton="Ver solución"}
+Empieza por «Esta tesis muestra que…» y evita verbos vagos como «estudia» o «analiza»: la frase debe decir qué se ha encontrado o propuesto, no qué se ha hecho.
+:::
+
+**Intermedio.** Haz el índice comentado de tu tesis con una frase por sección.
+
+::: {.webex-solution boton="Ver solución"}
+Si alguna frase no conecta con la pregunta general, esa sección puede sobrar o necesitar un puente. Revisa el índice con tu dirección antes de escribir.
+:::
+
+**Avanzado.** Escribe el párrafo puente entre dos capítulos o artículos de tu tesis.
+
+::: {.webex-solution boton="Ver solución"}
+El párrafo debe resumir en una frase lo que aportó el anterior, señalar qué pregunta dejó abierta y explicar cómo la aborda el siguiente, con qué método y por qué.
+:::
+
+## Actividades
+
+::: {.clasificar #ia-c11-parte titulo="¿Dónde va en una tesis por compendio?" categorias="Introducción general|Discusión general|Conclusiones"}
+- Por qué los tres estudios responden a la misma pregunta → Introducción general
+- Qué dicen los tres estudios juntos que no dice ninguno por separado → Discusión general
+- Las contribuciones de la tesis enumeradas → Conclusiones
+- El estado de la cuestión compartido por los estudios → Introducción general
+- Las líneas de investigación futuras → Conclusiones
+:::
+
+::: {.ordenar #ia-c11-fases titulo="Ordena la escritura de una tesis"}
+1. Escribir la frase de contribución
+2. Hacer el índice comentado
+3. Escribir los capítulos de resultados
+4. Escribir la introducción general y la discusión
+5. Revisar el conjunto de principio a fin
+:::
+
+## Reto evaluable {#reto-c11}
+
+::: {.callout-important appearance="simple" icon="false"}
+## Reto del capítulo 11 · El esqueleto de tu tesis
+1. Elige el formato de tu tesis (o TFM) y justifícalo con la normativa de tu programa.
+2. Escribe la frase de contribución y el índice comentado.
+3. Dibuja el hilo argumental como en la figura del capítulo.
+4. Escribe la primera página de la introducción general.
+
+**Entrega:** con la [plantilla de entrega](plantillas/entrega_reto.qmd). Este reto **no tiene solución en el libro**.
+:::
+
+## Autoevaluación
+
+Responde a todas las preguntas y pulsa **Mostrar respuestas**. No cuenta para la nota.
+
+::: {.webex-check .webex-box}
+1. Una tesis formada por artículos publicados con una introducción y una discusión generales es una tesis por {{< fitb "compendio" ignorecase=true >}}
+2. Según Paltridge, las tesis reales siguen casi siempre la misma estructura. {{< torf false >}}
+3. Lo que da unidad a una tesis por compendio es {{< mcq "el número de artículos" "*el hilo argumental" "el formato de las referencias" >}}
+4. La discusión general debe resumir cada artículo por separado. {{< torf false >}}
+5. Conviene escribir la introducción general {{< mcq "antes que nada" "*al final, cuando se sabe qué anunciar" "nunca" >}}
+6. Las conclusiones pueden presentar resultados nuevos. {{< torf false >}}
+7. Los requisitos del compendio son iguales en todas las universidades. {{< torf false >}}
+8. ¿Para qué sirve la frase de contribución?
+
+{{< longmcq "Para cumplir un requisito formal" "*Para comprobar que el hilo está claro y orientar todos los capítulos" "Para el título de la tesis" >}}
+:::
+
+::: {.webex-solution boton="Ver explicaciones"}
+- Con una introducción y una discusión generales.
+- Hay mucha variedad.
+- Una pregunta que los estudios responden por partes.
+- Debe integrarlos.
+- Cuando conoces el conjunto.
+- Responden a la pregunta con lo ya presentado.
+- Cada programa tiene su normativa.
+- Si no puedes escribirla, el hilo no está claro.
+:::

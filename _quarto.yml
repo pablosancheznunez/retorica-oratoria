@@ -52,6 +52,10 @@ book:
     - 08-formatos-breves.qmd
     - 09-articulo.qmd
     - 10-revision-pares.qmd
+    - 11-tesis.qmd
+    - 12-defensa.qmd
+    - 13-datos.qmd
+    - 14-medios.qmd
   appendices:
   - 90-listas.qmd
   - 94-laboratorio.qmd

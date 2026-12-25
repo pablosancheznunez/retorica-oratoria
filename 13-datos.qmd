@@ -1,0 +1,205 @@
+---
+engine: markdown
+---
+
+# Capítulo 13. Comunicar con datos: narrativa visual {#sec-cap13}
+
+::: {.callout-note appearance="default"}
+## Objetivos
+- Convertir un resultado cuantitativo en un mensaje: qué dice el dato y por qué importa.
+- Elegir el gráfico según la comparación que se quiere hacer y escribir títulos que afirman.
+- Construir una secuencia narrativa con datos sin distorsionar la evidencia.
+:::
+
+::: {.callout-note appearance="simple" icon="false"}
+## Glosario del capítulo
+[Narrativa con datos](92-glosario.qmd#gl-narrativa-datos) · [Título-afirmación](92-glosario.qmd#gl-titulo-afirmacion) · [Énfasis visual](92-glosario.qmd#gl-enfasis) · [Escala engañosa](92-glosario.qmd#gl-escala-enganosa) · [Comparación de referencia](92-glosario.qmd#gl-referencia)
+:::
+
+::: {.callout-tip appearance="simple" icon="false"}
+## Descargas
+[Plantilla de entrega del reto (.qmd)](plantillas/entrega_reto.qmd){.btn .btn-outline-primary .btn-sm download="entrega_reto.qmd"}
+:::
+
+## Lectura obligatoria
+
+::: {.lectura}
+Segel, E., & Heer, J. (2010). [Narrative visualization: Telling stories with data](https://doi.org/10.1109/TVCG.2010.179). *IEEE Transactions on Visualization and Computer Graphics*, 16(6), 1139-1148.
+:::
+
+::: {.lecturas-complementarias}
+- Kosara, R., & Mackinlay, J. (2013). [Storytelling: The next step for visualization](https://doi.org/10.1109/MC.2013.36). *Computer*, 46(5), 44-50.
+:::
+
+## 1. Del dato al mensaje
+
+Un número por sí solo no comunica: «El 34 % de los artículos comparte datos» puede ser una buena o una mala noticia. Lo convierte en mensaje la **comparación de referencia**: con otro periodo, con otra disciplina, con un objetivo o con lo que esperaba el público.
+
+| Dato aislado | Dato con referencia (mensaje) |
+|---|---|
+| El 34 % comparte datos | El porcentaje se ha duplicado desde 2015, pero sigue lejos del objetivo europeo |
+| 12 000 citas | Tres veces la media de su campo y año |
+| Tiempo medio de revisión: 98 días | Un mes más que hace cinco años |
+
+: Del dato aislado al mensaje {#tbl-c13-mensaje}
+
+@segel2010 analizaron decenas de visualizaciones narrativas del periodismo y propusieron un espectro entre las visualizaciones **guiadas por el autor** (orden fijo, mensaje explícito, como una presentación) y las **guiadas por el lector** (exploración libre, como un panel interactivo). En comunicación científica oral conviene un enfoque muy guiado; en un artículo o una web se puede combinar un recorrido guiado con exploración posterior. @kosara2013 defienden que la narración no está reñida con el rigor: ordenar y señalar ayuda al público a recordar los hallazgos.
+
+## 2. Elegir el gráfico por la comparación
+
+| Quiero mostrar | Gráfico recomendado | Evitar |
+|---|---|---|
+| Evolución en el tiempo | Líneas | Barras 3D |
+| Comparar categorías | Barras horizontales ordenadas | Tartas con muchas porciones |
+| Parte de un todo (pocas partes) | Barras apiladas al 100 % o una sola barra | Tartas 3D |
+| Relación entre dos variables | Dispersión | Dos ejes verticales |
+| Distribución | Histograma o diagrama de caja | Solo la media |
+
+: El gráfico según la comparación {#tbl-c13-graficos}
+
+Tres reglas de **énfasis**:
+
+1. **Un color de acento** para lo que importa y gris para el contexto.
+2. **Título-afirmación**: «La compartición se duplicó, pero sigue por debajo del 50 %» en lugar de «Compartición de datos 2015-2024».
+3. **Etiquetas directas** sobre las líneas o las barras en lugar de una leyenda lejana.
+
+## 3. No distorsionar
+
+Una narrativa eficaz no puede sacrificar la honestidad. Los recursos de distorsión más frecuentes son la **escala engañosa** (eje vertical de barras que no empieza en cero), los periodos elegidos a conveniencia, las áreas desproporcionadas y los dos ejes verticales que sugieren correlaciones.
+
+## Laboratorio: el efecto del eje {#lab-c13-eje}
+
+::: {.laboratorio}
+::: {.laboratorio-etiqueta}
+Laboratorio · se ejecuta en tu navegador
+:::
+
+Dos grupos tienen tasas de compartición de datos del **31 %** y del **34 %**. Mueve el inicio del eje vertical y observa cómo cambia la impresión de diferencia, aunque los datos sean los mismos.
+
+```{ojs}
+//| echo: false
+rango = window.Lab.rango
+viewof base13 = rango("Inicio del eje vertical (%)", [0, 30], {value: 0})
+```
+
+```{ojs}
+//| echo: false
+{
+  const a = 31, b = 34, W = 360, H = 220, top = 20, bot = 190, max = 36;
+  const y = v => bot - (v - base13) / (max - base13) * (bot - top);
+  const ratio = (b - base13) / (a - base13);
+  const d = html`<div></div>`;
+  d.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px" role="img" aria-label="Barras de 31 y 34 por ciento con el eje empezando en ${base13} por ciento.">
+    <line x1="40" x2="340" y1="${bot}" y2="${bot}" stroke="#45433f"/>
+    <text x="34" y="${bot + 4}" font-size="11" text-anchor="end" fill="#45433f">${base13} %</text>
+    <text x="34" y="${top + 4}" font-size="11" text-anchor="end" fill="#45433f">${max} %</text>
+    <rect x="80" width="90" y="${y(a)}" height="${bot - y(a)}" fill="#8c8a85" rx="4"/>
+    <rect x="210" width="90" y="${y(b)}" height="${bot - y(b)}" fill="#1a4d8f" rx="4"/>
+    <text x="125" y="${y(a) - 6}" font-size="12" text-anchor="middle" fill="#1f1e1c">31 %</text>
+    <text x="255" y="${y(b) - 6}" font-size="12" text-anchor="middle" fill="#1f1e1c">34 %</text>
+    <text x="125" y="${bot + 18}" font-size="11" text-anchor="middle" fill="#45433f">Grupo A</text>
+    <text x="255" y="${bot + 18}" font-size="11" text-anchor="middle" fill="#45433f">Grupo B</text></svg>
+    <p role="status">La barra B parece <strong>${ratio.toFixed(1).replace(".", ",")} veces</strong> más alta que la A; la diferencia real es de 1,1 veces.
+    <span class="${base13 === 0 ? "lab-bien" : base13 < 20 ? "lab-medio" : "lab-mal"}">${base13 === 0 ? "Eje honesto: las barras deben empezar en cero." : base13 < 20 ? "La diferencia ya se exagera." : "Distorsión grave: el gráfico sugiere una diferencia enorme."}</span></p>`;
+  return d;
+}
+```
+:::
+
+::: {.callout-tip}
+## Barras y líneas no se tratan igual
+Las barras codifican el valor con la **longitud**, así que su eje debe empezar en cero. Los gráficos de líneas codifican **cambios** y pueden usar un eje ajustado al rango de los datos, siempre que se indique claramente.
+:::
+
+## 4. La secuencia narrativa
+
+En una presentación o un informe, los gráficos forman una **secuencia**: contexto, complicación, hallazgo y consecuencia. Cada diapositiva o figura muestra **una idea**, y la siguiente añade una capa (otra serie, una anotación, una comparación). Esta construcción progresiva, que @segel2010 llaman *martini glass* cuando empieza guiada y termina abierta a la exploración, evita mostrar al público un gráfico complejo de golpe.
+
+## Caso práctico resuelto
+
+::: {.callout-note appearance="simple" icon="false"}
+## Un gráfico de diez líneas
+Un investigador presenta la evolución del acceso abierto en diez países con diez líneas de colores y una leyenda. Nadie recuerda nada.
+
+1. **Mensaje**: «España ha pasado de la cola a la media europea en diez años».
+2. **Énfasis**: España en azul y grueso; los demás países en gris fino; la media europea en línea discontinua.
+3. **Título-afirmación** con el mensaje.
+4. **Etiquetas directas** para España y la media, sin leyenda.
+5. **Secuencia**: primero solo la media, después España y, por último, una anotación sobre el cambio de política de 2017.
+:::
+
+## Ejercicios graduados
+
+**Básico.** Reescribe como título-afirmación: «Citas por año de publicación, 2010-2020».
+
+::: {.webex-solution boton="Ver solución"}
+Depende de lo que muestren los datos, por ejemplo: «Los artículos recientes acumulan menos citas porque han tenido menos tiempo para recibirlas». El título dice qué ver.
+:::
+
+**Intermedio.** Elige el gráfico adecuado para cada caso: evolución de las publicaciones de 2000 a 2024; reparto de la financiación entre cinco programas; relación entre coautores y citas.
+
+::: {.webex-solution boton="Ver solución"}
+Líneas; barras horizontales ordenadas (o una barra apilada al 100 %); diagrama de dispersión.
+:::
+
+**Avanzado.** Toma un gráfico de un artículo tuyo y rediséñalo con un color de acento, título-afirmación y etiquetas directas.
+
+::: {.webex-solution boton="Ver solución"}
+Comprueba que alguien que solo vea el gráfico entienda el mensaje en cinco segundos, y que el eje de las barras empieza en cero.
+:::
+
+## Actividades
+
+::: {.clasificar #ia-c13-grafico titulo="¿Qué gráfico usarías?" categorias="Líneas|Barras|Dispersión"}
+- Evolución anual de las patentes → Líneas
+- Número de proyectos por comunidad autónoma → Barras
+- Relación entre presupuesto y publicaciones → Dispersión
+- Comparar el índice h de cinco grupos → Barras
+:::
+
+::: {.clasificar #ia-c13-honesto titulo="¿Honesto o engañoso?" categorias="Honesto|Engañoso"}
+- Barras con el eje en cero → Honesto
+- Barras con el eje empezando en el 30 % → Engañoso
+- Elegir solo los años que muestran una subida → Engañoso
+- Línea con eje ajustado e indicado → Honesto
+:::
+
+## Reto evaluable {#reto-c13}
+
+::: {.callout-important appearance="simple" icon="false"}
+## Reto del capítulo 13 · Tu historia con datos
+1. Elige un resultado cuantitativo de tu investigación y escribe su mensaje con una comparación de referencia.
+2. Diseña una secuencia de tres o cuatro gráficos con construcción progresiva.
+3. Aplica las reglas de énfasis y de honestidad del capítulo.
+4. Preséntalo en tres minutos.
+
+**Entrega:** con la [plantilla de entrega](plantillas/entrega_reto.qmd). Este reto **no tiene solución en el libro**.
+:::
+
+## Autoevaluación
+
+Responde a todas las preguntas y pulsa **Mostrar respuestas**. No cuenta para la nota.
+
+::: {.webex-check .webex-box}
+1. Un título que dice qué muestra el gráfico es un título-{{< fitb "afirmación" "afirmacion" ignorecase=true >}}
+2. Un dato aislado es suficiente para comunicar un mensaje. {{< torf false >}}
+3. Para comparar categorías conviene usar {{< mcq "una tarta 3D" "*barras ordenadas" "dos ejes verticales" >}}
+4. El eje de un gráfico de barras debe empezar en cero. {{< torf true >}}
+5. Segel y Heer describen un espectro entre visualizaciones guiadas por {{< mcq "el editor y la revista" "*el autor y el lector" "el color y la forma" >}}
+6. Un color de acento sirve para destacar lo que importa. {{< torf true >}}
+7. En una presentación conviene mostrar el gráfico más complejo de golpe. {{< torf false >}}
+8. ¿Qué convierte un dato en mensaje?
+
+{{< longmcq "Un gráfico más grande" "*Una comparación de referencia que diga si es mucho o poco y por qué importa" "Más decimales" >}}
+:::
+
+::: {.webex-solution boton="Ver explicaciones"}
+- Dice qué ver.
+- Necesita una referencia.
+- Las barras ordenadas se comparan fácilmente.
+- Codifican el valor con la longitud.
+- De la presentación al panel.
+- Y gris para el contexto.
+- Mejor por capas.
+- Periodo, campo, objetivo o expectativa.
+:::

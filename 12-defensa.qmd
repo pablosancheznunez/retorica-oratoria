@@ -1,0 +1,211 @@
+---
+engine: markdown
+---
+
+# Capítulo 12. Defender la tesis ante el tribunal {#sec-cap12}
+
+::: {.callout-note appearance="default"}
+## Objetivos
+- Conocer cómo funciona la defensa de la tesis y qué evalúa el tribunal.
+- Preparar una exposición de 30-45 minutos centrada en la contribución.
+- Anticipar y responder las preguntas del tribunal con argumentos, reconociendo los límites del trabajo.
+:::
+
+::: {.callout-note appearance="simple" icon="false"}
+## Glosario del capítulo
+[Defensa de la tesis](92-glosario.qmd#gl-defensa) · [Tribunal](92-glosario.qmd#gl-tribunal) · [Exposición de la tesis](92-glosario.qmd#gl-exposicion-tesis) · [Turno de preguntas](92-glosario.qmd#gl-preguntas) · [Mención internacional](92-glosario.qmd#gl-mencion)
+:::
+
+::: {.callout-tip appearance="simple" icon="false"}
+## Descargas
+[Plantilla de entrega del reto (.qmd)](plantillas/entrega_reto.qmd){.btn .btn-outline-primary .btn-sm download="entrega_reto.qmd"}
+:::
+
+## Lectura obligatoria
+
+::: {.lectura}
+Kyvik, S. (2014). [Assessment procedures of Norwegian PhD theses as viewed by examiners from the USA, the UK and Sweden](https://doi.org/10.1080/02602938.2013.798395). *Assessment & Evaluation in Higher Education*, 39(2), 140-153.
+:::
+
+## 1. Qué es la defensa y qué se evalúa
+
+En España, la tesis se defiende en un acto público ante un **tribunal** de doctores (normalmente tres o cinco), con mayoría de miembros externos a la universidad. El acto suele tener tres partes: la **exposición** de la persona doctoranda, las **intervenciones** de los miembros del tribunal con sus comentarios y preguntas, y las **respuestas**. Después, el tribunal delibera y emite la calificación.
+
+@kyvik2014 comparó cómo ven los procedimientos de evaluación de tesis examinadores de varios países y mostró que las tradiciones son muy distintas: en unos países la defensa es casi ceremonial y en otros es un examen exigente. En la tradición española, la defensa pública combina ambas cosas: el tribunal ya ha leído la tesis y sus informes previos suelen haber dado el visto bueno, pero las preguntas son un examen real de tu dominio del tema.
+
+| El tribunal valora | Cómo lo demuestras |
+|---|---|
+| La contribución original | Una exposición centrada en lo nuevo, no en el estado de la cuestión |
+| El rigor metodológico | Saber justificar cada decisión y sus alternativas |
+| El dominio del campo | Situar tus resultados respecto a la literatura y a los debates |
+| La conciencia crítica | Reconocer los límites sin desmerecer el trabajo |
+| La capacidad de comunicar | Claridad, estructura y respuestas precisas |
+
+: Qué evalúa el tribunal {#tbl-c12-valora}
+
+## 2. La exposición
+
+La exposición dura normalmente entre 30 y 45 minutos (comprueba la normativa de tu programa). No es un resumen capítulo por capítulo: es un **argumento** a favor de tu contribución (capítulo 2), con la estructura de una buena presentación (capítulo 4):
+
+1. **Pregunta y relevancia** (5 minutos): por qué importa el problema.
+2. **Hueco** en el conocimiento y objetivos (3-5 minutos).
+3. **Método** en lo esencial (5-8 minutos).
+4. **Resultados principales** (12-18 minutos), con pocas figuras claras y títulos-afirmación.
+5. **Contribución, limitaciones y líneas futuras** (5 minutos).
+
+## 3. Las preguntas
+
+Las preguntas del tribunal tienden a repetirse en todas las disciplinas. Prepara respuestas para cada tipo y ensáyalas en voz alta:
+
+| Tipo | Ejemplos |
+|---|---|
+| **Contribución** | ¿Cuál es la principal aportación de su tesis? ¿Qué sabemos ahora que no sabíamos? |
+| **Método** | ¿Por qué eligió este método y no otro? ¿Qué cambiaría si empezara de nuevo? |
+| **Teoría** | ¿Cómo se relacionan sus resultados con la teoría X? ¿Por qué no consideró al autor Y? |
+| **Limitaciones** | ¿Hasta qué punto se pueden generalizar sus resultados? |
+| **Futuro** | ¿Cuál sería el siguiente paso? ¿Qué aplicaciones tiene su trabajo? |
+
+: Tipos de preguntas frecuentes {#tbl-c12-preguntas}
+
+::: {.callout-tip}
+## Cómo responder
+- **Agradece** el comentario y, si es largo, **resume la pregunta** para asegurarte de que la has entendido y ganar unos segundos.
+- **Responde primero** en una frase y después argumenta (capítulo 6).
+- Si no sabes algo, **dilo** y explica cómo lo averiguarías: es mejor que improvisar.
+- **Reconoce las limitaciones** sin desmontar tu trabajo: «Es una limitación real; la abordamos en parte con…, y sería un objetivo para estudios futuros».
+- No discutas a la defensiva: el tribunal suele querer ver cómo razonas, no que le des la razón.
+:::
+
+## Laboratorio: ensaya las preguntas {#lab-c12-preguntas}
+
+::: {.laboratorio}
+::: {.laboratorio-etiqueta}
+Laboratorio · se ejecuta en tu navegador
+:::
+
+Pulsa el botón para recibir una pregunta al azar del tribunal. Cuenta hasta dos minutos y respóndela en voz alta siguiendo la estructura: respuesta breve, argumento, ejemplo de tu tesis.
+
+```{ojs}
+//| echo: false
+{
+  const P = [
+    ["Contribución", "Si tuviera que resumir su contribución en una frase, ¿cuál sería?"],
+    ["Contribución", "¿Qué diferencia su trabajo del de los autores que cita en la introducción?"],
+    ["Método", "¿Por qué eligió este diseño y no otro? ¿Qué alternativas consideró?"],
+    ["Método", "Si empezara la tesis hoy, ¿qué cambiaría en la metodología?"],
+    ["Método", "¿Cómo garantizó la fiabilidad de sus datos o de su codificación?"],
+    ["Teoría", "¿Cómo encajan sus resultados con la teoría principal de su marco teórico?"],
+    ["Teoría", "¿Hay alguna explicación alternativa de sus resultados que no haya descartado?"],
+    ["Limitaciones", "¿Hasta qué punto se pueden generalizar sus resultados a otros contextos?"],
+    ["Limitaciones", "¿Cuál es, en su opinión, la principal debilidad de la tesis?"],
+    ["Futuro", "¿Cuál sería el siguiente estudio que haría a partir de esta tesis?"],
+    ["Futuro", "¿Qué implicaciones prácticas tienen sus resultados y para quién?"],
+    ["Contribución", "¿Qué resultado le sorprendió más y por qué?"]
+  ];
+  const raiz = html`<div><button type="button" class="btn btn-primary btn-sm">Nueva pregunta</button>
+    <div role="status" aria-live="polite" class="c12-out" style="margin-top:.7rem"><p>Pulsa el botón para empezar.</p></div></div>`;
+  let ultima = -1;
+  raiz.querySelector("button").addEventListener("click", () => {
+    let i; do { i = Math.floor(Math.random() * P.length); } while (i === ultima); ultima = i;
+    raiz.querySelector(".c12-out").innerHTML = `<p class="small">${P[i][0]}</p><p style="font-size:1.15rem"><strong>${P[i][1]}</strong></p>
+      <p class="small">Estructura: 1) respuesta en una frase · 2) argumento · 3) ejemplo de tu tesis · 4) si procede, límite y línea futura.</p>`;
+  });
+  return raiz;
+}
+```
+:::
+
+## 4. Preparación práctica
+
+- **Ensayos** cronometrados ante tu grupo y, al menos una vez, ante alguien ajeno a tu tema.
+- **Relee** la tesis completa unos días antes y los informes de los evaluadores externos: anticipan buena parte de las preguntas.
+- **Prepara diapositivas de reserva** con detalles que puedan pedirte (análisis adicionales, ejemplos).
+- **Revisa la logística**: sala, proyector, conexión para miembros a distancia, copia de la presentación en PDF.
+- **Cuida los nervios** con las técnicas del capítulo 5: respiración, primeras frases memorizadas, pausas.
+
+## Caso práctico resuelto
+
+::: {.callout-note appearance="simple" icon="false"}
+## Una pregunta difícil
+Un miembro del tribunal comenta: «Su muestra procede de una sola universidad; no veo cómo puede hablar de "los investigadores españoles"».
+
+**Respuesta débil**: «Bueno, es que no había tiempo para más universidades» (defensiva y sin argumento).
+
+**Respuesta sólida**: «Tiene razón en que la muestra limita la generalización, y en las conclusiones lo planteo así. Elegí una universidad grande y con todas las ramas de conocimiento para comparar disciplinas, que era el objetivo principal. Los porcentajes generales son parecidos a los de la encuesta nacional de 2022, lo que sugiere que no es un caso extremo, pero un estudio con varias universidades es precisamente una de las líneas futuras que propongo».
+:::
+
+## Ejercicios graduados
+
+**Básico.** Escribe la estructura de tu exposición con los minutos de cada parte.
+
+::: {.webex-solution boton="Ver solución"}
+Comprueba que los resultados y la contribución ocupan al menos la mitad del tiempo. Si el estado de la cuestión ocupa más de diez minutos, recórtalo.
+:::
+
+**Intermedio.** Escribe la respuesta a la pregunta «¿Cuál es la principal debilidad de su tesis?».
+
+::: {.webex-solution boton="Ver solución"}
+Nombra una debilidad real (no una virtud disfrazada), explica cómo la mitigaste en lo posible y qué harías para superarla en el futuro. Mostrar conciencia crítica es una fortaleza.
+:::
+
+**Avanzado.** Graba un ensayo de tu exposición y de cinco respuestas del laboratorio, y analízalo con los criterios de los capítulos 5 y 6.
+
+::: {.webex-solution boton="Ver solución"}
+Revisa el tiempo, la claridad de la contribución, las muletillas, el contacto visual y si cada respuesta empieza con una frase directa. Repite las partes más flojas.
+:::
+
+## Actividades
+
+::: {.clasificar #ia-c12-tipo titulo="¿Qué tipo de pregunta es?" categorias="Contribución|Método|Limitaciones|Futuro"}
+- «¿Por qué usó entrevistas y no una encuesta?» → Método
+- «¿Qué sabemos ahora gracias a su tesis?» → Contribución
+- «¿Podrían aplicarse sus resultados a otros países?» → Limitaciones
+- «¿Cuál sería su siguiente proyecto?» → Futuro
+:::
+
+::: {.clasificar #ia-c12-respuesta titulo="¿Respuesta eficaz o poco eficaz?" categorias="Eficaz|Poco eficaz"}
+- Resumir la pregunta y responder primero en una frase → Eficaz
+- Improvisar datos que no recuerdas → Poco eficaz
+- Reconocer una limitación y explicar cómo se abordaría → Eficaz
+- Responder que el tribunal no ha entendido la tesis → Poco eficaz
+:::
+
+## Reto evaluable {#reto-c12}
+
+::: {.callout-important appearance="simple" icon="false"}
+## Reto del capítulo 12 · Simulacro de defensa
+1. Prepara una exposición de 15 minutos de tu tesis o TFM centrada en la contribución.
+2. Escribe las respuestas a ocho preguntas, dos de cada tipo de la tabla.
+3. Haz un simulacro ante tres compañeros que actúen como tribunal.
+4. Escribe una reflexión sobre qué funcionó y qué mejorarás.
+
+**Entrega:** con la [plantilla de entrega](plantillas/entrega_reto.qmd). Este reto **no tiene solución en el libro**.
+:::
+
+## Autoevaluación
+
+Responde a todas las preguntas y pulsa **Mostrar respuestas**. No cuenta para la nota.
+
+::: {.webex-check .webex-box}
+1. En España, la tesis se defiende ante un {{< fitb "tribunal" ignorecase=true >}} de doctores
+2. La exposición debe resumir la tesis capítulo por capítulo. {{< torf false >}}
+3. La mayor parte de la exposición debe dedicarse a {{< mcq "el estado de la cuestión" "*los resultados y la contribución" "los agradecimientos" >}}
+4. Los informes de los evaluadores externos ayudan a anticipar preguntas. {{< torf true >}}
+5. Si no sabes la respuesta, lo mejor es {{< mcq "improvisar" "*decirlo y explicar cómo lo averiguarías" "cambiar de tema" >}}
+6. Reconocer una limitación debilita siempre la defensa. {{< torf false >}}
+7. Kyvik encontró que las tradiciones de evaluación de tesis son parecidas en todos los países. {{< torf false >}}
+8. ¿Cómo conviene empezar una respuesta?
+
+{{< longmcq "Con una larga introducción" "*Agradeciendo, resumiendo la pregunta si es larga y respondiendo en una frase" "Con una diapositiva nueva" >}}
+:::
+
+::: {.webex-solution boton="Ver explicaciones"}
+- Con mayoría de miembros externos.
+- Es un argumento a favor de la contribución.
+- Lo nuevo es lo que se defiende.
+- Anticipan buena parte de las dudas.
+- La honestidad es más convincente.
+- Mostrar conciencia crítica es una fortaleza.
+- Varían mucho entre países.
+- Luego se argumenta.
+:::

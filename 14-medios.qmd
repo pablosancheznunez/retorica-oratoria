@@ -1,0 +1,208 @@
+---
+engine: markdown
+---
+
+# Capítulo 14. Medios, entrevistas y redes sociales académicas {#sec-cap14}
+
+::: {.callout-note appearance="default"}
+## Objetivos
+- Preparar una entrevista con un medio a partir de tres mensajes clave.
+- Adaptar un resultado de investigación a una nota de prensa y a una publicación en redes.
+- Valorar el alcance real de las redes sociales académicas y gestionar los riesgos de exposición pública.
+:::
+
+::: {.callout-note appearance="simple" icon="false"}
+## Glosario del capítulo
+[Mensaje clave](92-glosario.qmd#gl-mensaje-clave) · [Nota de prensa](92-glosario.qmd#gl-nota-prensa) · [Cita textual](92-glosario.qmd#gl-cita-textual) · [Divulgación](92-glosario.qmd#gl-divulgacion) · [Hilo](92-glosario.qmd#gl-hilo-redes)
+:::
+
+::: {.callout-tip appearance="simple" icon="false"}
+## Descargas
+[Plantilla de entrega del reto (.qmd)](plantillas/entrega_reto.qmd){.btn .btn-outline-primary .btn-sm download="entrega_reto.qmd"}
+:::
+
+## Lectura obligatoria
+
+::: {.lectura}
+Côté, I. M., & Darling, E. S. (2018). [Scientists on Twitter: Preaching to the choir or singing from the rooftops?](https://doi.org/10.1139/facets-2018-0002) *FACETS*, 3(1), 682-694.
+:::
+
+::: {.lecturas-complementarias}
+- Peters, H. P., Dunwoody, S., Allgaier, J., Lo, Y.-Y., & Brossard, D. (2014). [Public communication of science 2.0: Is the communication of science via the "new media" online a genuine transformation or old wine in new bottles?](https://doi.org/10.15252/embr.201438979) *EMBO Reports*, 15(7), 749-753.
+:::
+
+## 1. Por qué comunicar fuera de la academia
+
+Comunicar la investigación al público forma parte de la rendición de cuentas de la ciencia financiada con fondos públicos, aparece entre los criterios de impacto de muchas convocatorias y puede abrir colaboraciones. Pero los medios y las redes funcionan con lógicas distintas a las de la revista científica: brevedad, novedad, interés humano y rapidez.
+
+@peters2014 se preguntaron si los nuevos medios han transformado la comunicación pública de la ciencia o son «vino viejo en odres nuevos», y concluyeron que, aunque los canales cambian, la comunicación de los científicos sigue condicionada por las mismas normas profesionales y por la mediación de los periodistas y las instituciones.
+
+## 2. La entrevista con un medio
+
+La regla de oro es llegar con **tres mensajes clave**: frases breves, sin jerga, que quieres que aparezcan en la noticia pase lo que pase.
+
+| Antes | Durante | Después |
+|---|---|---|
+| Pregunta al periodista el enfoque, el formato y la duración | Empieza por la conclusión y repite los mensajes clave | Ofrece datos o fuentes para comprobar |
+| Prepara tres mensajes clave y un ejemplo concreto | Evita la jerga y las cifras innecesarias | No pidas revisar la noticia completa: ofrécete a comprobar datos o citas |
+| Coordínate con el gabinete de comunicación de tu institución | Di «no lo sé» o «no es mi campo» cuando proceda | Comparte la noticia y corrige errores importantes con cortesía |
+
+: Preparar una entrevista {#tbl-c14-entrevista}
+
+::: {.callout-warning}
+## Nada es «extraoficial» por defecto
+Todo lo que digas a un periodista puede convertirse en una **cita textual**. No especules sobre lo que no has investigado ni comentes el trabajo de colegas que no conoces bien. Y recuerda que las limitaciones de tu estudio deben aparecer en tus mensajes: una noticia que exagera los resultados también es responsabilidad de quien los comunica.
+:::
+
+## 3. La nota de prensa
+
+La nota de prensa sigue la **pirámide invertida**: lo más importante primero.
+
+1. **Titular** con el hallazgo y su relevancia (no con el método).
+2. **Entradilla**: quién, qué, cuándo, dónde y por qué, en dos o tres líneas.
+3. **Cuerpo**: contexto, cómo se hizo, una cita de la investigadora o el investigador y las limitaciones.
+4. **Datos de la publicación** (revista, DOI) y de contacto.
+
+## Laboratorio: ¿cuánto jerga tiene tu texto? {#lab-c14-jerga}
+
+::: {.laboratorio}
+::: {.laboratorio-etiqueta}
+Laboratorio · se ejecuta en tu navegador
+:::
+
+Pega un párrafo de divulgación. El laboratorio mide la longitud media de las frases y marca palabras técnicas frecuentes en la investigación. Es una ayuda orientativa, no una evaluación.
+
+```{ojs}
+//| echo: false
+{
+  const tecnicas = ["metodología","significativo","significativa","variable","variables","muestra","correlación","regresión","paradigma","heterogeneidad","multivariante","cuantitativo","cualitativo","longitudinal","operacionalización","bibliométrico","bibliométrica","cienciométrico","indicador","indicadores","hipótesis","covariables","estadísticamente","sesgo","inferencia","empírico","empírica"];
+  const ej = "Los resultados del análisis de regresión multivariante muestran una correlación estadísticamente significativa entre la financiación y la productividad, controlando por las covariables de la muestra. Esto sugiere que la heterogeneidad institucional es relevante.";
+  const raiz = html`<div><label for="c14-texto">Tu párrafo de divulgación</label>
+    <textarea id="c14-texto" rows="6" style="width:100%">${ej}</textarea>
+    <div role="status" aria-live="polite" class="c14-out"></div></div>`;
+  const ta = raiz.querySelector("textarea"), out = raiz.querySelector(".c14-out");
+  const calc = () => {
+    const t = ta.value.trim();
+    const frases = t.split(/[.!?]+/).map(s => s.trim()).filter(s => s.length);
+    const pal = t.toLowerCase().match(/[a-záéíóúüñ]+/g) || [];
+    const med = frases.length ? pal.length / frases.length : 0;
+    const enc = [...new Set(pal.filter(p => tecnicas.includes(p)))];
+    out.innerHTML = `<p>Palabras: <strong>${pal.length}</strong> · frases: <strong>${frases.length}</strong> · media: <strong>${med.toFixed(1).replace(".", ",")}</strong> palabras por frase
+      <span class="${med <= 20 ? "lab-bien" : med <= 28 ? "lab-medio" : "lab-mal"}">(${med <= 20 ? "frases ágiles" : med <= 28 ? "algo largas" : "demasiado largas"})</span></p>
+      <p>Términos técnicos: <strong>${enc.length}</strong>${enc.length ? " → " + enc.join(", ") : ""}
+      <span class="${enc.length <= 1 ? "lab-bien" : enc.length <= 3 ? "lab-medio" : "lab-mal"}">${enc.length <= 1 ? "· adecuado para el público general" : "· sustitúyelos por palabras cotidianas o explícalos con un ejemplo"}</span></p>`;
+  };
+  ta.addEventListener("input", calc); calc();
+  return raiz;
+}
+```
+:::
+
+## 4. Redes sociales académicas
+
+Las redes permiten difundir publicaciones, conectar con colegas y llegar a periodistas. @cote2018 analizaron los seguidores de cientos de científicos en Twitter y encontraron que, con pocos seguidores, la audiencia está formada sobre todo por otros científicos («predicar a los convencidos»); a partir de unos mil seguidores aumenta la proporción de público no especializado, medios y organizaciones. El alcance fuera de la academia depende, por tanto, de construir una comunidad con el tiempo.
+
+| Buena práctica | Por qué |
+|---|---|
+| Publicar el hallazgo en lenguaje claro con una imagen | Las publicaciones con imagen captan más atención |
+| Enlazar a la versión en acceso abierto | El público no puede pagar el artículo |
+| Hacer hilos breves: hallazgo, contexto, método, límite y enlace | Cuentan la historia sin exagerar |
+| Mantener un perfil profesional coherente en varias plataformas | Las redes cambian y las comunidades se trasladan |
+| Fijar límites de tiempo y no responder a provocaciones | La exposición pública puede generar acoso |
+
+: Buenas prácticas en redes {#tbl-c14-redes}
+
+::: {.callout-important}
+## Acoso en línea
+Algunas investigadoras e investigadores reciben ataques por comunicar sobre temas controvertidos. Consulta si tu institución tiene un protocolo de apoyo, documenta los incidentes, usa las herramientas de bloqueo y no te expongas en solitario.
+:::
+
+## Caso práctico resuelto
+
+::: {.callout-note appearance="simple" icon="false"}
+## Del artículo al titular
+Una investigadora publica un estudio sobre el retraso de los préstamos interbibliotecarios en bibliotecas universitarias.
+
+- **Mensajes clave**: 1) los préstamos tardan el doble en las bibliotecas pequeñas; 2) la causa principal es la falta de personal, no la tecnología; 3) compartir catálogos reduciría la espera.
+- **Titular de la nota**: «Esperar un libro de otra universidad lleva el doble en las bibliotecas pequeñas».
+- **Hilo**: hallazgo con un gráfico, por qué importa a los estudiantes, cómo se midió, limitación (solo bibliotecas españolas) y enlace al repositorio.
+- **Entrevista**: repite los tres mensajes y, ante la pregunta «¿Habría que cerrar las bibliotecas pequeñas?», responde que su estudio no permite esa conclusión y vuelve al tercer mensaje.
+:::
+
+## Ejercicios graduados
+
+**Básico.** Escribe los tres mensajes clave de tu investigación en menos de 20 palabras cada uno.
+
+::: {.webex-solution boton="Ver solución"}
+Léelos en voz alta a alguien ajeno a tu campo. Si necesita preguntar qué significa alguna palabra, sustitúyela.
+:::
+
+**Intermedio.** Escribe el titular y la entradilla de una nota de prensa sobre tu último artículo.
+
+::: {.webex-solution boton="Ver solución"}
+El titular debe recoger el hallazgo y su relevancia, no el método. La entradilla responde a quién, qué, cuándo, dónde y por qué en menos de 60 palabras.
+:::
+
+**Avanzado.** Escribe un hilo de cinco publicaciones sobre tu artículo y pásalo por el laboratorio.
+
+::: {.webex-solution boton="Ver solución"}
+Comprueba que incluye la limitación principal y el enlace a la versión abierta, y que las frases son breves y con pocos términos técnicos.
+:::
+
+## Actividades
+
+::: {.clasificar #ia-c14-momento titulo="¿Antes, durante o después de la entrevista?" categorias="Antes|Durante|Después"}
+- Preguntar al periodista el enfoque → Antes
+- Empezar por la conclusión → Durante
+- Ofrecer comprobar datos o citas → Después
+- Preparar tres mensajes clave → Antes
+- Decir «no es mi campo» si procede → Durante
+:::
+
+::: {.ordenar #ia-c14-nota titulo="Ordena la nota de prensa"}
+1. Titular con el hallazgo
+2. Entradilla con quién, qué, cuándo, dónde y por qué
+3. Contexto y método
+4. Cita de la investigadora y limitaciones
+5. Datos de la publicación y contacto
+:::
+
+## Reto evaluable {#reto-c14}
+
+::: {.callout-important appearance="simple" icon="false"}
+## Reto del capítulo 14 · Kit de comunicación
+1. Escribe tres mensajes clave de tu investigación.
+2. Redacta una nota de prensa de una página con la pirámide invertida.
+3. Escribe un hilo de cinco publicaciones para redes.
+4. Simula una entrevista de cinco minutos con un compañero que haga de periodista.
+
+**Entrega:** con la [plantilla de entrega](plantillas/entrega_reto.qmd). Este reto **no tiene solución en el libro**.
+:::
+
+## Autoevaluación
+
+Responde a todas las preguntas y pulsa **Mostrar respuestas**. No cuenta para la nota.
+
+::: {.webex-check .webex-box}
+1. Las frases breves que quieres que aparezcan en la noticia son los mensajes {{< fitb "clave" ignorecase=true >}}
+2. Lo que se dice a un periodista es extraoficial por defecto. {{< torf false >}}
+3. La nota de prensa sigue la estructura de {{< mcq "IMRyD" "*la pirámide invertida" "orden cronológico" >}}
+4. Según Côté y Darling, con pocos seguidores la audiencia es sobre todo científica. {{< torf true >}}
+5. El titular de una nota de prensa debe destacar {{< mcq "el método" "*el hallazgo y su relevancia" "los autores" >}}
+6. Las limitaciones no deben aparecer en la comunicación pública. {{< torf false >}}
+7. Peters y colaboradores encontraron que los nuevos medios han eliminado la mediación de periodistas e instituciones. {{< torf false >}}
+8. ¿Qué hacer ante una pregunta que tu estudio no permite responder?
+
+{{< longmcq "Especular para no quedar mal" "*Decir que el estudio no permite esa conclusión y volver a un mensaje clave" "Negarse a seguir la entrevista" >}}
+:::
+
+::: {.webex-solution boton="Ver explicaciones"}
+- Breves y sin jerga.
+- Todo puede citarse.
+- Lo más importante primero.
+- El público general llega con más seguidores.
+- El método va en el cuerpo.
+- Comunicar con honestidad incluye los límites.
+- Las normas profesionales siguen pesando.
+- Honestidad y reconducción.
+:::

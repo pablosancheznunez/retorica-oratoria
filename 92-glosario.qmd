@@ -179,3 +179,57 @@ Texto en que un revisor resume el manuscrito, lo valora, enumera comentarios pri
 
 ### Carta de respuesta {#gl-carta-respuesta}
 Documento en que los autores responden punto por punto a los revisores e indican los cambios realizados. → [Capítulo 10](10-revision-pares.qmd)
+
+### Tesis monográfica {#gl-monografica}
+Tesis escrita como un texto unitario con introducción, marco teórico, metodología, resultados, discusión y conclusiones. → [Capítulo 11](11-tesis.qmd)
+
+### Tesis por compendio {#gl-compendio}
+Tesis formada por artículos publicados o aceptados, con una introducción y una discusión generales que les dan unidad. → [Capítulo 11](11-tesis.qmd)
+
+### Hilo argumental {#gl-hilo}
+Pregunta general que los estudios de una tesis responden por partes, de modo que juntos dicen más que por separado. → [Capítulo 11](11-tesis.qmd)
+
+### Contribución original {#gl-contribucion}
+Lo que la tesis aporta de nuevo al conocimiento; se resume en una frase del tipo «Esta tesis muestra que…». → [Capítulo 11](11-tesis.qmd)
+
+### Capítulo puente {#gl-puente}
+Texto breve entre capítulos o artículos que explica qué dejó abierto el anterior y por qué el siguiente lo aborda. → [Capítulo 11](11-tesis.qmd)
+
+### Defensa de la tesis {#gl-defensa}
+Acto público en el que la persona doctoranda expone su tesis y responde a las preguntas del tribunal. → [Capítulo 12](12-defensa.qmd)
+
+### Tribunal {#gl-tribunal}
+Grupo de doctores, con mayoría de miembros externos, que evalúa y califica la tesis. → [Capítulo 12](12-defensa.qmd)
+
+### Exposición de la tesis {#gl-exposicion-tesis}
+Presentación oral de 30 a 45 minutos que argumenta a favor de la contribución de la tesis. → [Capítulo 12](12-defensa.qmd)
+
+### Mención internacional {#gl-mencion}
+Mención del título de doctor que exige, entre otros requisitos, una estancia en el extranjero y parte de la tesis en otra lengua; varía según la normativa. → [Capítulo 12](12-defensa.qmd)
+
+### Narrativa con datos {#gl-narrativa-datos}
+Secuencia de gráficos y texto que guía al público desde el contexto hasta el hallazgo y su consecuencia. → [Capítulo 13](13-datos.qmd)
+
+### Título-afirmación {#gl-titulo-afirmacion}
+Título de un gráfico o diapositiva que enuncia la conclusión que hay que ver. → [Capítulo 13](13-datos.qmd)
+
+### Énfasis visual {#gl-enfasis}
+Uso de un color de acento, el grosor o las anotaciones para destacar lo importante frente al contexto en gris. → [Capítulo 13](13-datos.qmd)
+
+### Escala engañosa {#gl-escala-enganosa}
+Eje que no empieza en cero en un gráfico de barras o que se ajusta para exagerar o reducir una diferencia. → [Capítulo 13](13-datos.qmd)
+
+### Comparación de referencia {#gl-referencia}
+Valor con el que se compara un dato (otro periodo, campo u objetivo) para convertirlo en mensaje. → [Capítulo 13](13-datos.qmd)
+
+### Mensaje clave {#gl-mensaje-clave}
+Frase breve y sin jerga que se quiere que aparezca en una noticia o se recuerde de una charla. → [Capítulo 14](14-medios.qmd)
+
+### Cita textual {#gl-cita-textual}
+Frase entrecomillada que un medio atribuye literalmente a una persona entrevistada. → [Capítulo 14](14-medios.qmd)
+
+### Divulgación {#gl-divulgacion}
+Comunicación de la investigación a públicos no especializados. → [Capítulo 14](14-medios.qmd)
+
+### Hilo (redes sociales) {#gl-hilo-redes}
+Serie de publicaciones encadenadas que cuentan un resultado paso a paso. → [Capítulo 14](14-medios.qmd)
